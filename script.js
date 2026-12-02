@@ -1,0 +1,394 @@
+// ===== CONFIGURATION SUPABASE SLEY SHOP =====
+
+const SUPABASE_URL = "https://jiooniyzkppzlhhoxcrp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_R-ukhp-6fHGJFMGy_7eFPA_QnkWodGJ";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const WHATSAPP = "243995622752";
+const TAUX = 2300;
+
+let products = [];
+let cart = [];
+
+// ===== OUTILS =====
+
+function formatFC(price) {
+  return (Number(price) * TAUX).toLocaleString("fr-FR") + " FC";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function convertProduct(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    category: row.category || "Accessoires",
+    price: Number(row.price_usd),
+    image: row.image_url || "",
+    emoji: "🛍️"
+  };
+}
+
+// ===== CHARGER LES PRODUITS =====
+
+async function loadProducts() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .order("id", { ascending: true });
+
+  if (error) {
+    console.error(error);
+    alert("Impossible de charger les produits. Vérifie ta connexion.");
+    return;
+  }
+
+  products = data.map(convertProduct);
+  renderProducts();
+  renderAdminProducts();
+}
+
+// ===== AFFICHER LES PRODUITS =====
+
+function renderProducts() {
+  const grid = document.getElementById("productsGrid");
+  if (!grid) return;
+
+  const searchInput = document.getElementById("searchInput");
+  const categoryFilter = document.getElementById("categoryFilter");
+
+  const search = searchInput ? searchInput.value.toLowerCase() : "";
+  const category = categoryFilter ? categoryFilter.value : "Tous";
+
+  const filtered = products.filter(product =>
+    product.name.toLowerCase().includes(search) &&
+    (category === "Tous" || product.category === category)
+  );
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "<p>Aucun produit disponible pour le moment.</p>";
+    return;
+  }
+
+  grid.innerHTML = filtered.map(product => `
+    <article class="product-card">
+      <div class="product-image">
+        ${product.image
+          ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}"
+               onerror="this.style.display='none'">`
+          : `<span class="product-emoji">${product.emoji}</span>`
+        }
+      </div>
+      <div class="product-info">
+        <h3>${escapeHTML(product.name)}</h3>
+        <p class="product-category">${escapeHTML(product.category)}</p>
+        <p class="product-price">${product.price.toLocaleString("en-US")} $</p>
+        <p class="product-fc">${formatFC(product.price)}</p>
+        <button class="add-button" onclick="addToCart(${product.id})">
+          Ajouter au panier
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+// ===== PANIER =====
+
+function addToCart(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({...product, quantity: 1});
+  }
+
+  updateCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  const countElement = document.getElementById("cartCount");
+  const container = document.getElementById("cartItems");
+  const totalElement = document.getElementById("cartTotal");
+
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  if (countElement) countElement.textContent = count;
+
+  if (container) {
+    if (cart.length === 0) {
+      container.innerHTML = "<p>Votre panier est vide.</p>";
+    } else {
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${escapeHTML(item.name)}</strong><br>
+            ${item.quantity} × ${item.price} $
+          </div>
+          <button onclick="removeFromCart(${item.id})">Supprimer</button>
+        </div>
+      `).join("");
+    }
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  if (totalElement) {
+    totalElement.textContent =
+      `Total : ${total.toLocaleString("en-US")} $ | ${formatFC(total)}`;
+  }
+}
+
+function toggleCart() {
+  document.getElementById("cartPanel")?.classList.toggle("active");
+  document.getElementById("cartOverlay")?.classList.toggle("active");
+}
+
+// ===== COMMANDES WHATSAPP =====
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("Votre panier est vide !");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const payment = document.getElementById("paymentMethod").value;
+
+  if (!name || !phone) {
+    alert("Veuillez remplir votre nom et votre numéro de téléphone.");
+    return;
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  let message = `Bonjour SLEY SHOP ! Je souhaite passer une commande.\n\n`;
+  message += `Nom : ${name}\nTéléphone : ${phone}\n`;
+  message += `Moyen de paiement : ${payment}\n\nMES PRODUITS :\n`;
+
+  cart.forEach(item => {
+    message += `- ${item.name} x${item.quantity} : ${item.price * item.quantity} $\n`;
+  });
+
+  message += `\nTOTAL : ${total} $ (${formatFC(total)})`;
+  message += "\nMerci de confirmer la disponibilité et les modalités de paiement.";
+
+  window.open(
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,
+    "_blank"
+  );
+}
+
+// ===== CONNEXION ADMINISTRATEUR SUPABASE =====
+
+async function loginAdmin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  if (!email || !password) {
+    message.textContent = "Entre ton adresse e-mail et ton mot de passe.";
+    return;
+  }
+
+  message.textContent = "Connexion en cours...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Connexion refusée : " + error.message;
+    return;
+  }
+
+  document.querySelector(".admin-login").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+
+  message.textContent = "";
+  await loadProducts();
+
+  alert("Bienvenue dans l'administration SLEY SHOP !");
+}
+
+async function logoutAdmin() {
+  await supabaseClient.auth.signOut();
+
+  document.getElementById("adminPanel").classList.add("hidden");
+  document.querySelector(".admin-login").classList.remove("hidden");
+
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("adminMessage").textContent = "";
+}
+
+// ===== VÉRIFIER LA SESSION ADMIN =====
+
+async function checkAdminSession() {
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    document.querySelector(".admin-login")?.classList.add("hidden");
+    document.getElementById("adminPanel")?.classList.remove("hidden");
+  }
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (!session) {
+      document.getElementById("adminPanel")?.classList.add("hidden");
+      document.querySelector(".admin-login")?.classList.remove("hidden");
+    }
+  });
+}
+
+// ===== AJOUTER UN PRODUIT =====
+
+async function addProduct() {
+  const name = document.getElementById("adminName").value.trim();
+  const category = document.getElementById("adminCategory").value;
+  const price = Number(document.getElementById("adminPrice").value);
+  const image = document.getElementById("adminImage").value.trim();
+
+  if (!name || !Number.isFinite(price) || price <= 0) {
+    alert("Entre un nom et un prix valide.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("products")
+    .insert({
+      name,
+      category,
+      price_usd: price,
+      image_url: image
+    });
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  document.getElementById("adminName").value = "";
+  document.getElementById("adminPrice").value = "";
+  document.getElementById("adminImage").value = "";
+
+  await loadProducts();
+  alert("Produit ajouté avec succès !");
+}
+
+// ===== AFFICHER LES PRODUITS ADMIN =====
+
+function renderAdminProducts() {
+  const container = document.getElementById("adminProducts");
+  if (!container) return;
+
+  container.innerHTML = products.map(product => `
+    <div class="admin-product">
+      <span>
+        <strong>${escapeHTML(product.name)}</strong><br>
+        ${product.price} $
+      </span>
+      <div>
+        <button onclick="editProduct(${product.id})">Modifier</button>
+        <button onclick="deleteProduct(${product.id})">Supprimer</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ===== MODIFIER UN PRODUIT =====
+
+async function editProduct(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  const newName = prompt("Nouveau nom :", product.name);
+  if (newName === null || !newName.trim()) return;
+
+  const newPrice = prompt("Nouveau prix en dollars :", product.price);
+  if (newPrice === null || newPrice.trim() === "") return;
+
+  const price = Number(newPrice);
+
+  if (!Number.isFinite(price) || price <= 0) {
+    alert("Entre un prix valide.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("products")
+    .update({
+      name: newName.trim(),
+      price_usd: price
+    })
+    .eq("id", id);
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  await loadProducts();
+  updateCart();
+  alert("Produit modifié avec succès !");
+}
+
+// ===== SUPPRIMER UN PRODUIT =====
+
+async function deleteProduct(id) {
+  if (!confirm("Voulez-vous vraiment supprimer ce produit ?")) return;
+
+  const { error } = await supabaseClient
+    .from("products")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  products = products.filter(product => product.id !== id);
+  cart = cart.filter(item => item.id !== id);
+
+  renderProducts();
+  renderAdminProducts();
+  updateCart();
+
+  alert("Produit supprimé !");
+}
+
+// ===== DÉMARRAGE DU SITE =====
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await loadProducts();
+  updateCart();
+  await checkAdminSession();
+
+  document.getElementById("searchInput")?.addEventListener("input", renderProducts);
+  document.getElementById("categoryFilter")?.addEventListener("change", renderProducts);
+});

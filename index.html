@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SLEY SHOP - Boutique d'accessoires, informatique et gaming à Kinshasa.">
+  <title>SLEY SHOP | Boutique officielle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">SLEY<span>SHOP</span></a>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#admin">Administration</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="cart-button" onclick="toggleCart()">
+    🛒 Panier (<span id="cartCount">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <p class="tag">🔥 BIENVENUE CHEZ SLEY SHOP</p>
+
+    <h1>
+      La technologie<br>
+      à votre portée.
+    </h1>
+
+    <p>
+      Découvrez les meilleurs accessoires téléphoniques,
+      équipements informatiques et consoles de jeux.
+      La qualité au meilleur prix !
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#boutique" class="main-button">
+        Découvrir la boutique
+      </a>
+      <a href="https://wa.me/243995622752"
+         class="main-button"
+         target="_blank">
+        Commander sur WhatsApp
+      </a>
+    </div>
+
+    <p class="hero-promo">
+      🔵 Technologie • 🔴 Qualité • 🛒 Satisfaction
+    </p>
+  </div>
+
+  <div class="hero-art">
+    <div class="hero-circle">
+      SLEY<br>SHOP
+    </div>
+    <span class="hero-icon">🎮</span>
+    <span class="hero-icon second">🎧</span>
+    <span class="hero-icon third">📱</span>
+  </div>
+</section>
+
+<section class="advantages">
+  <div>🚚 Livraison disponible</div>
+  <div>💳 Plusieurs moyens de paiement</div>
+  <div>📱 Commande WhatsApp</div>
+</section>
+
+<main id="boutique">
+  <div class="section-heading">
+    <p class="tag">NOTRE SÉLECTION</p>
+    <h2>Nos produits</h2>
+    <p>Les meilleurs équipements au meilleur prix.</p>
+  </div>
+
+  <div class="filters">
+    <input type="search" id="searchInput" placeholder="Rechercher un produit..." oninput="renderProducts()">
+    <select id="categoryFilter" onchange="renderProducts()">
+      <option value="Tous">Toutes les catégories</option>
+      <option value="Téléphones">Téléphones</option>
+      <option value="Accessoires">Accessoires</option>
+      <option value="Informatique">Informatique</option>
+      <option value="Gaming">Gaming</option>
+    </select>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</main>
+
+<section class="contact-section" id="contact">
+  <p class="tag">BESOIN D'AIDE ?</p>
+  <h2>Contactez SLEY SHOP</h2>
+  <p>Une question ou une commande ? Écrivez-nous directement.</p>
+  <a class="main-button" href="https://wa.me/243995622752" target="_blank">Commander sur WhatsApp</a>
+</section>
+
+<footer>
+    <section id="admin" class="admin-section">
+  <div class="section-heading">
+    <p class="tag">ESPACE PRIVÉ</p>
+    <h2>Administration SLEY SHOP</h2>
+    <p>Gérez les produits de votre boutique.</p>
+  </div>
+
+ <div class="admin-login">
+  <h3>Connexion administrateur</h3>
+
+  <input
+    type="email"
+    id="adminEmail"
+    placeholder="Adresse e-mail administrateur"
+  >
+
+  <input
+    type="password"
+    id="adminPassword"
+    placeholder="Mot de passe administrateur"
+  >
+
+  <button class="main-button" onclick="loginAdmin()">
+    Se connecter
+  </button>
+
+  <p id="adminMessage"></p>
+</div>
+
+<div class="admin-form hidden" id="adminPanel">
+    <h3>Ajouter un produit</h3>
+    <button class="main-button" onclick="logoutAdmin()">Se déconnecter</button>
+
+    <input id="adminName" placeholder="Nom du produit">
+
+    <select id="adminCategory">
+      <option value="Téléphones">Téléphones</option>
+      <option value="Accessoires">Accessoires</option>
+      <option value="Informatique">Informatique</option>
+      <option value="Gaming">Gaming</option>
+    </select>
+
+    <input id="adminPrice" type="number" placeholder="Prix en dollars">
+    <input type="url" id="adminImage" placeholder="Colle le lien de la photo du produit">
+
+    <button class="main-button" onclick="addProduct()">
+      Ajouter le produit
+    </button>
+
+    <div id="adminProducts"></div>
+  </div>
+</section>
+  <a href="#" class="logo">SLEY<span>SHOP</span></a>
+  <p>© 2026 SLEY SHOP. Tous droits réservés.</p>
+  <p>Kinshasa, République démocratique du Congo</p>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-heading">
+    <h2>Mon panier</h2>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-total" id="cartTotal">Total : 0 $</div>
+
+  <input id="customerName" placeholder="Votre nom">
+  <input id="customerPhone" placeholder="Votre numéro de téléphone">
+  <select id="paymentMethod">
+    <option value="Orange Money">Orange Money</option>
+    <option value="M-Pesa">M-Pesa</option>
+    <option value="Airtel Money">Airtel Money</option>
+    <option value="PayPal">PayPal</option>
+    <option value="Visa">Visa</option>
+  </select>
+  <button class="main-button full-button" onclick="checkout()">Valider ma commande</button>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
