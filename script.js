@@ -94,6 +94,7 @@ function renderProducts() {
       <div class="product-info">
         <h3>${escapeHTML(product.name)}</h3>
         <p class="product-category">${escapeHTML(product.category)}</p>
+        <p class="product-description">${escapeHTML(product.description || "")}</p>
         <p class="product-price">${product.price.toLocaleString("en-US")} $</p>
         <p class="product-fc">${formatFC(product.price)}</p>
         <button class="add-button" onclick="addToCart(${product.id})">
@@ -269,6 +270,7 @@ async function checkAdminSession() {
 
 async function addProduct() {
   const name = document.getElementById("adminName").value.trim();
+  const description = document.getElementById("adminDescription").value.trim();
   const category = document.getElementById("adminCategory").value;
   const price = Number(document.getElementById("adminPrice").value);
   const image = document.getElementById("adminImage").value.trim();
@@ -281,18 +283,19 @@ async function addProduct() {
   const { error } = await supabaseClient
     .from("products")
     .insert({
-      name,
-      category,
-      price_usd: price,
-      image_url: image
-    });
-
+  name,
+  category,
+  price_usd: price,
+  image_url: image,
+  description: description
+});
   if (error) {
     alert("Erreur : " + error.message);
     return;
   }
 
   document.getElementById("adminName").value = "";
+  document.getElementById("adminDescription").value = "";
   document.getElementById("adminPrice").value = "";
   document.getElementById("adminImage").value = "";
 
