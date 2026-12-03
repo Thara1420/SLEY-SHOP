@@ -37,6 +37,7 @@ function convertProduct(row) {
     category: row.category || "Accessoires",
     price: Number(row.price_usd),
     image: row.image_url || "",
+    description: row.description || "",
     emoji: "🛍️"
   };
 }
