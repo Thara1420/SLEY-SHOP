@@ -101,6 +101,9 @@ function renderProducts() {
         <button class="add-button" onclick="addToCart(${product.id})">
           Ajouter au panier
         </button>
+        <button class="main-button" onclick="showProductDetails(${product.id})">
+  Voir les détails
+</button>
       </div>
     </article>
   `).join("");
@@ -396,3 +399,83 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("searchInput")?.addEventListener("input", renderProducts);
   document.getElementById("categoryFilter")?.addEventListener("change", renderProducts);
 });
+
+function showProductDetails(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+
+  const message = `Bonjour SLEY SHOP ! Je souhaite commander : ${product.name}. Prix : ${product.price} $.`;
+
+  const oldModal = document.getElementById("productDetailsModal");
+  if (oldModal) oldModal.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "productDetailsModal";
+
+  modal.innerHTML = `
+    <div style="
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.85);
+      z-index:9999;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      overflow:auto;
+    ">
+      <div style="
+        background:white;
+        color:#222;
+        max-width:450px;
+        width:100%;
+        padding:20px;
+        border-radius:15px;
+        text-align:center;
+      ">
+        <button onclick="closeProductDetails()"
+          style="float:right; padding:8px 14px; cursor:pointer;">
+          ✖ Fermer
+        </button>
+
+        <h2>${escapeHTML(product.name)}</h2>
+
+        ${product.image
+          ? `<img src="${escapeHTML(product.image)}"
+              style="width:100%;max-height:280px;object-fit:contain;"
+              alt="${escapeHTML(product.name)}">`
+          : `<div style="font-size:70px;">${product.emoji || "🛍️"}</div>`
+        }
+
+        <p><strong>Catégorie :</strong>
+          ${escapeHTML(product.category)}</p>
+
+        <p><strong>Description :</strong></p>
+        <p>${escapeHTML(product.description || "Aucune description disponible.")}</p>
+
+        <h3>${product.price.toLocaleString("en-US")} $</h3>
+        <p>${formatFC(product.price)}</p>
+
+        <a href="https://wa.me/243995622752?text=${encodeURIComponent(message)}"
+          target="_blank"
+          style="
+            display:block;
+            background:#25D366;
+            color:white;
+            padding:14px;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:bold;
+          ">
+          Acheter sur WhatsApp
+        </a>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+}
+
+function closeProductDetails() {
+  document.getElementById("productDetailsModal")?.remove();
+}
