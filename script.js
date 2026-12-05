@@ -493,6 +493,10 @@ function updateAdminVisibility() {
   adminSection.style.display =
     window.location.hash === "#admin" ? "block" : "none";
 }
-
 window.addEventListener("hashchange", updateAdminVisibility);
-updateAdminVisibility();
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", updateAdminVisibility);
+} else {
+  updateAdminVisibility();
+}
