@@ -232,6 +232,11 @@ async function loginAdmin() {
     message.textContent = "Connexion refusée : " + error.message;
     return;
   }
+  if (data.user.email.toLowerCase() !== "kwelethara12@gmail.com") {
+  await supabaseClient.auth.signOut();
+  message.textContent = "Accès réservé à l'administrateur.";
+  return;
+}
 
   document.querySelector(".admin-login").classList.add("hidden");
   document.getElementById("adminPanel").classList.remove("hidden");
@@ -479,3 +484,15 @@ function showProductDetails(productId) {
 function closeProductDetails() {
   document.getElementById("productDetailsModal")?.remove();
 }
+// Afficher l'administration uniquement avec l'adresse spéciale
+function updateAdminVisibility() {
+  const adminSection = document.getElementById("admin");
+
+  if (!adminSection) return;
+
+  adminSection.style.display =
+    window.location.hash === "#admin" ? "block" : "none";
+}
+
+window.addEventListener("hashchange", updateAdminVisibility);
+updateAdminVisibility();

@@ -731,3 +731,8 @@ select:focus {
     padding: 10px 16px;
   }
 }
+/* Masquer l'espace administratif par défaut */
+/* Espace administratif caché par défaut */
+.admin-section {
+  display: none;
+}
