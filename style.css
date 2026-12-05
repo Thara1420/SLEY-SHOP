@@ -750,10 +750,10 @@ select:focus {
   backdrop-filter: blur(8px);
   overflow-y: auto;
 }
-
 .customer-account.hidden {
-  display: none;
+  display: none !important;
 }
+
 
 .customer-card {
   position: relative;
