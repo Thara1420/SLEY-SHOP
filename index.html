@@ -9,18 +9,54 @@
 </head>
 <body>
 
-<header class="header">
+ <header class="header">
   <a href="#" class="logo">SLEY<span>SHOP</span></a>
+
   <nav>
     <a href="#accueil">Accueil</a>
-    
     <a href="#boutique">Boutique</a>
     <a href="#contact">Contact</a>
   </nav>
+
+  <button class="account-button" onclick="openCustomerAccount()" title="Mon compte">
+    👤
+  </button>
+
   <button class="cart-button" onclick="toggleCart()">
     🛒 Panier (<span id="cartCount">0</span>)
   </button>
 </header>
+<section id="customerAccount" class="customer-account hidden">
+  <h2>Mon compte SLEY-SHOP</h2>
+
+  <div id="customerLogin">
+    <h3>Connexion client</h3>
+
+    <input type="email" id="customerEmail" placeholder="Votre adresse e-mail">
+
+    <input type="password" id="customerPassword" placeholder="Votre mot de passe">
+
+    <button class="main-button" onclick="loginCustomer()">
+      Se connecter
+    </button>
+  </div>
+
+  <div id="customerRegister">
+    <h3>Créer un compte</h3>
+
+    <input type="email" id="registerEmail" placeholder="Votre adresse e-mail">
+
+    <input type="password" id="registerPassword" placeholder="Créer un mot de passe">
+
+    <button class="main-button" onclick="registerCustomer()">
+      Créer mon compte
+    </button>
+  </div>
+
+  <p id="customerMessage"></p>
+
+  <button onclick="closeCustomerAccount()">Fermer</button>
+</section>
 
 <section class="hero" id="accueil">
   <div class="hero-content">

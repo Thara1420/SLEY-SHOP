@@ -500,3 +500,69 @@ if (document.readyState === "loading") {
 } else {
   updateAdminVisibility();
 }
+// Ouvrir et fermer l'espace client
+function openCustomerAccount() {
+  document.getElementById("customerAccount").classList.remove("hidden");
+}
+
+function closeCustomerAccount() {
+  document.getElementById("customerAccount").classList.add("hidden");
+}
+
+// Créer un compte client
+async function registerCustomer() {
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const message = document.getElementById("customerMessage");
+
+  if (!email || !password) {
+    message.textContent = "Remplissez votre e-mail et votre mot de passe.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Le mot de passe doit contenir au moins 6 caractères.";
+    return;
+  }
+
+  message.textContent = "Création du compte en cours...";
+
+  const { error } = await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  message.textContent =
+    "Compte créé ! Vérifiez votre e-mail si une confirmation est demandée.";
+}
+
+// Connexion client
+async function loginCustomer() {
+  const email = document.getElementById("customerEmail").value.trim();
+  const password = document.getElementById("customerPassword").value;
+  const message = document.getElementById("customerMessage");
+
+  if (!email || !password) {
+    message.textContent = "Entrez votre e-mail et votre mot de passe.";
+    return;
+  }
+
+  message.textContent = "Connexion en cours...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Connexion refusée : " + error.message;
+    return;
+  }
+
+  message.textContent = "Bienvenue dans votre compte SLEY-SHOP !";
+}
