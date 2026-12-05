@@ -646,3 +646,88 @@ select:focus {
     padding: 20px;
   }
 }
+
+/* ===== NOUVELLE IDENTITÉ SLEY-SHOP ===== */
+
+.header {
+  background: #ffffff;
+  height: 82px;
+  padding: 0 6%;
+  border-bottom: 3px solid var(--blue);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+.header nav {
+  align-items: center;
+  gap: 30px;
+}
+
+.header nav a {
+  color: #17233a;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.header nav a:hover {
+  color: var(--red);
+  transform: translateY(-2px);
+}
+
+.cart-button {
+  border-radius: 30px;
+  padding: 12px 21px;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cart-button:hover {
+  background: var(--red);
+  transform: translateY(-2px);
+}
+
+/* Adaptation pour téléphone */
+
+@media (max-width: 600px) {
+  .header {
+    height: auto;
+    min-height: 78px;
+    padding: 14px 5%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .header nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+
+  .header nav a {
+    font-size: 13px;
+  }
+
+  .cart-button {
+    padding: 10px 16px;
+  }
+}
