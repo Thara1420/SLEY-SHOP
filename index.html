@@ -27,18 +27,55 @@
   </button>
 </header>
 <section id="customerAccount" class="customer-account hidden">
-  <h2>Mon compte SLEY-SHOP</h2>
+  <div class="customer-card">
 
-  <div id="customerLogin">
-    <h3>Connexion client</h3>
+    <button class="customer-close" onclick="closeCustomerAccount()" title="Fermer">×</button>
 
-    <input type="email" id="customerEmail" placeholder="Votre adresse e-mail">
+    <div class="customer-heading">
+      <div class="customer-logo">SLEY<span>-SHOP</span></div>
+      <h2>Bienvenue dans votre espace client</h2>
+      <p>Connectez-vous ou créez votre compte pour profiter de notre boutique.</p>
+    </div>
 
-    <input type="password" id="customerPassword" placeholder="Votre mot de passe">
+    <div class="customer-forms">
 
-    <button class="main-button" onclick="loginCustomer()">
-      Se connecter
-    </button>
+      <div class="customer-box">
+        <h3>Connexion</h3>
+        <p>Vous avez déjà un compte ?</p>
+
+        <input type="email" id="customerEmail" placeholder="Adresse e-mail">
+
+        <input type="password" id="customerPassword" placeholder="Mot de passe">
+
+        <button class="main-button" onclick="loginCustomer()">
+          Se connecter
+        </button>
+      </div>
+
+      <div class="customer-box customer-register-box">
+        <h3>Créer un compte</h3>
+        <p>Rejoignez la communauté SLEY-SHOP.</p>
+
+        <input type="email" id="registerEmail" placeholder="Votre adresse e-mail">
+
+        <input type="password" id="registerPassword" placeholder="Créer un mot de passe">
+
+        <button class="main-button" onclick="registerCustomer()">
+          Créer mon compte
+        </button>
+      </div>
+
+    </div>
+
+    <p id="customerMessage" class="customer-message"></p>
+
+    <div class="customer-footer">
+      <span>© SLEY-SHOP</span>
+      <span>Votre boutique en ligne</span>
+    </div>
+
+  </div>
+</section>
   </div>
 
   <div id="customerRegister">
