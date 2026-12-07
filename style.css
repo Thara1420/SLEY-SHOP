@@ -743,12 +743,20 @@ select:focus {
   inset: 0;
   z-index: 9999;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 20px;
+  box-sizing: border-box;
   background: rgba(5, 15, 35, 0.78);
   backdrop-filter: blur(8px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media screen and (max-width: 600px) {
+  .customer-account {
+    padding: 10px;
+  }
 }
 .customer-account.hidden {
   display: none !important;
@@ -759,11 +767,22 @@ select:focus {
   position: relative;
   width: 100%;
   max-width: 850px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: auto;
   padding: 35px;
   background: #ffffff;
   border-radius: 22px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   animation: customerAppear 0.35s ease;
+}
+
+@media screen and (max-width: 600px) {
+  .customer-card {
+    width: 100%;
+    padding: 22px 15px;
+    border-radius: 17px;
+  }
 }
 
 @keyframes customerAppear {
@@ -821,15 +840,66 @@ select:focus {
 
 .customer-forms {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
 }
 
 .customer-box {
+  min-width: 0;
+  box-sizing: border-box;
   padding: 25px;
   border: 1px solid #e4eaf3;
-  border-radius: 16px;
+  border-radius: 18px;
   background: #f9fbff;
+  overflow-wrap: anywhere;
+}
+
+.customer-box input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.customer-box button {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 700px) {
+  .customer-forms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .customer-box {
+    width: 100%;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .customer-box h3 {
+    font-size: 22px;
+  }
+
+  .customer-box p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .customer-box input {
+    min-height: 54px;
+    font-size: 16px;
+  }
+
+  .customer-box button {
+    min-height: 54px;
+    font-size: 16px;
+  }
 }
 
 .customer-box h3 {
@@ -986,12 +1056,46 @@ select:focus {
 
 .dashboard-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 15px;
-  padding: 17px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px;
   border: 1px solid #e2e8f0;
-  border-radius: 13px;
+  border-radius: 16px;
   background: #ffffff;
+  overflow: hidden;
+}
+
+.dashboard-item > span {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #eff6ff;
+  font-size: 24px;
+}
+
+.dashboard-item > div {
+  flex: 1;
+  min-width: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .dashboard-item {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .dashboard-item > span {
+    width: 40px;
+    height: 40px;
+    font-size: 21px;
+  }
 }
 
 .dashboard-item > span {
@@ -1269,18 +1373,64 @@ select:focus {
 .dashboard-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
+  width: 100%;
   margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.dashboard-stats > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media screen and (max-width: 400px) {
+  .dashboard-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
 }
 
 .stat-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 17px;
-  border-radius: 15px;
+  gap: 14px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px;
+  border-radius: 16px;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
+  overflow: hidden;
+}
+
+.stat-card > span {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #dbeafe;
+  font-size: 24px;
+}
+
+.stat-card > div {
+  min-width: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .stat-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .stat-card > span {
+    width: 40px;
+    height: 40px;
+    font-size: 21px;
+  }
 }
 
 .stat-card > span {
@@ -1312,4 +1462,25 @@ select:focus {
   .dashboard-stats {
     grid-template-columns: 1fr;
   }
+}
+.stat-orders {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.stat-orders > span {
+  background: #dbeafe;
+}
+
+.stat-requests {
+  background: #fff1f2;
+  border-color: #fecaca;
+}
+
+.stat-requests > span {
+  background: #ffe4e6;
+}
+
+.stat-requests strong {
+  color: #dc2626;
 }
