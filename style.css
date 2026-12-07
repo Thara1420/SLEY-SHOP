@@ -914,3 +914,402 @@ select:focus {
     text-align: center;
   }
 }
+/* TABLEAU DE BORD CLIENT SLEY-SHOP */
+
+.customer-dashboard {
+  width: 100%;
+  margin-top: 25px;
+  padding: 22px;
+  background: #ffffff;
+  border-radius: 18px;
+  color: #172554;
+}
+
+.customer-dashboard.hidden {
+  display: none !important;
+}
+
+.dashboard-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.dashboard-heading h2 {
+  margin: 12px 0 6px;
+  color: #123b75;
+}
+
+.dashboard-heading p {
+  color: #64748b;
+}
+
+.dashboard-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: #eff6ff;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.profile-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #123b75;
+  color: white;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.dashboard-profile h3,
+.dashboard-item h3 {
+  margin: 0 0 6px;
+}
+
+.dashboard-profile p,
+.dashboard-item p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-menu {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.dashboard-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.dashboard-item > span {
+  font-size: 27px;
+}
+
+.dashboard-item h3 {
+  color: #123b75;
+  font-size: 16px;
+}
+
+.customer-dashboard > .main-button {
+  width: 100%;
+  background: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .customer-dashboard {
+    padding: 15px;
+  }
+
+  .dashboard-item {
+    padding: 13px;
+  }
+}
+/* CARTES DES COMMANDES ET DEMANDES */
+.order-card,
+.request-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.order-card h4,
+.request-card h4 {
+  color: #123b75;
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.order-card p,
+.request-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 30px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+  .order-card,
+  .request-card {
+    padding: 14px;
+    border-radius: 12px;
+  }
+}
+/* FORMULAIRE DE DEMANDE PERSONNALISÉE */
+.custom-request-form {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+.custom-request-form h4 {
+  color: #123b75;
+  font-size: 17px;
+  margin: 0 0 16px;
+}
+
+.custom-request-form input,
+.custom-request-form textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.custom-request-form input:focus,
+.custom-request-form textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.custom-request-form textarea {
+  resize: vertical;
+}
+
+.custom-request-form button {
+  width: 100%;
+  background: #123b75;
+}
+
+#requestMessage {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .custom-request-form {
+    padding: 14px;
+  }
+}
+/* BADGES DE STATUT SLEY-SHOP */
+.status-pending {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.status-preparing {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.status-progress {
+  background: #f3e8ff;
+  color: #7e22ce;
+  border: 1px solid #e9d5ff;
+}
+
+.status-completed {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+/* ESPACE CLIENT - DESIGN PREMIUM */
+.dashboard-heading {
+  text-align: center;
+  padding: 28px 18px;
+  background: linear-gradient(135deg, #102f63, #1d4ed8);
+  border-radius: 18px;
+  color: white;
+  margin-bottom: 22px;
+}
+
+.dashboard-heading .customer-logo {
+  color: white;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.dashboard-heading .customer-logo span {
+  color: #ff4242;
+}
+
+.dashboard-welcome-badge {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 13px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dashboard-heading h2 {
+  color: white;
+  font-size: 22px;
+  margin: 15px 0 8px;
+}
+
+.dashboard-heading p {
+  color: #dbeafe;
+  font-size: 13px;
+  margin: 0;
+}
+
+.dashboard-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  margin-bottom: 22px;
+}
+
+.profile-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #123b75;
+  color: white;
+  border-radius: 16px;
+  font-size: 27px;
+}
+
+.profile-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.profile-label {
+  color: #dc2626;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.profile-info h3 {
+  color: #123b75;
+  margin: 5px 0;
+}
+
+.profile-info p {
+  color: #64748b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.profile-verified {
+  background: #dcfce7;
+  color: #15803d;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 900;
+}
+
+@media (max-width: 600px) {
+  .dashboard-heading {
+    padding: 23px 13px;
+  }
+
+  .dashboard-heading h2 {
+    font-size: 19px;
+  }
+
+  .dashboard-profile {
+    padding: 14px;
+    gap: 11px;
+  }
+
+  .profile-icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+/* COMPTEURS DU TABLEAU DE BORD CLIENT */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border-radius: 15px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.stat-card > span {
+  font-size: 27px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 25px;
+  color: #123b75;
+}
+
+.stat-card p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.stat-requests {
+  background: #fff1f2;
+  border-color: #fecaca;
+}
+
+.stat-requests strong {
+  color: #dc2626;
+}
+
+@media (max-width: 400px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}

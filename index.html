@@ -68,6 +68,104 @@
     </div>
 
     <p id="customerMessage" class="customer-message"></p>
+    <!-- TABLEAU DE BORD CLIENT -->
+<div id="customerDashboard" class="customer-dashboard hidden">
+
+  <div class="dashboard-heading">
+  <div class="customer-logo">SLEY<span>-SHOP</span></div>
+  <span class="dashboard-welcome-badge">ESPACE CLIENT</span>
+  <h2>Bienvenue chez SLEY-SHOP</h2>
+  <p>Votre espace personnel, vos commandes et vos avantages.</p>
+</div>
+
+<div class="dashboard-profile">
+  <div class="profile-icon">👤</div>
+  <div class="profile-info">
+    <span class="profile-label">MON COMPTE</span>
+    <h3>Mon profil</h3>
+    <p id="dashboardEmail">Adresse e-mail</p>
+  </div>
+  <span class="profile-verified">✓</span>
+</div>
+
+  <div class="dashboard-menu">
+    <div class="dashboard-stats">
+  <div class="stat-card stat-orders">
+    <span>📦</span>
+    <div>
+      <strong id="ordersCount">0</strong>
+      <p>Mes commandes</p>
+    </div>
+  </div>
+
+  <div class="stat-card stat-requests">
+    <span>💍</span>
+    <div>
+      <strong id="requestsCount">0</strong>
+      <p>Mes demandes</p>
+    </div>
+  </div>
+</div>
+
+    <div class="dashboard-item">
+      <span>📦</span>
+      <div>
+        <h3>Mes commandes</h3>
+<p>Retrouvez vos commandes ici.</p>
+<div id="customerOrders">
+  <p>Chargement de vos commandes...</p>
+</div>
+      </div>
+    </div>
+
+    <div class="dashboard-item">
+      <span>💍</span>
+      <div>
+        <h3>Mes demandes personnalisées</h3>
+<p>Suivez vos demandes spéciales.</p>
+<div class="custom-request-form">
+  <h4>✨ Faire une demande personnalisée</h4>
+
+  <input
+    type="text"
+    id="requestTitle"
+    placeholder="Ex : Bague noire Superman"
+  >
+
+  <textarea
+    id="requestDescription"
+    placeholder="Décris ton article, la couleur, la taille ou le modèle souhaité..."
+    rows="4"
+  ></textarea>
+
+  <button class="main-button" onclick="submitCustomRequest()">
+    Envoyer ma demande
+  </button>
+
+  <p id="requestMessage"></p>
+</div>
+<div id="customerRequests">
+  <p>Chargement de vos demandes...</p>
+</div>
+      </div>
+    </div>
+
+    <div class="dashboard-item">
+      <span>🔐</span>
+      <div>
+        <h3>Sécurité</h3>
+        <p>Votre compte client SLEY-SHOP.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="main-button" onclick="logoutCustomer()">
+    🚪 Se déconnecter
+  </button>
+
+</div>
+<!-- FIN DU TABLEAU DE BORD CLIENT -->
 
     <div class="customer-footer">
       <span>© SLEY-SHOP</span>

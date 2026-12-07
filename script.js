@@ -546,6 +546,8 @@ async function loginCustomer() {
   const email = document.getElementById("customerEmail").value.trim();
   const password = document.getElementById("customerPassword").value;
   const message = document.getElementById("customerMessage");
+  const dashboard = document.getElementById("customerDashboard");
+  const forms = document.querySelector(".customer-forms");
 
   if (!email || !password) {
     message.textContent = "Entrez votre e-mail et votre mot de passe.";
@@ -554,7 +556,7 @@ async function loginCustomer() {
 
   message.textContent = "Connexion en cours...";
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
     email,
     password
   });
@@ -564,5 +566,191 @@ async function loginCustomer() {
     return;
   }
 
+  document.getElementById("dashboardEmail").textContent = data.user.email;
+
+  forms.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  loadCustomerOrders();
+loadCustomerRequests();
+
   message.textContent = "Bienvenue dans votre compte SLEY-SHOP !";
+}
+
+
+async function logoutCustomer() {
+  const message = document.getElementById("customerMessage");
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    message.textContent = "Erreur lors de la déconnexion : " + error.message;
+    return;
+  }
+
+  document.getElementById("customerDashboard").classList.add("hidden");
+  document.querySelector(".customer-forms").classList.remove("hidden");
+
+  document.getElementById("customerEmail").value = "";
+  document.getElementById("customerPassword").value = "";
+  document.getElementById("dashboardEmail").textContent = "Adresse e-mail";
+
+  message.textContent = "Vous êtes déconnecté.";
+}
+async function loadCustomerOrders() {
+  const container = document.getElementById("customerOrders");
+  if (!container) {
+  console.error("Élément customerOrders introuvable dans index.html");
+  return;
+}
+
+  container.textContent = "Chargement de vos commandes...";
+
+  const { data, error } = await supabaseClient
+    .from("orders")
+    .select("id, total, status, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Erreur : " + error.message;
+console.error("Erreur commandes :", error);
+    return;
+  }
+  const ordersCounter = document.getElementById("ordersCount");
+
+if (ordersCounter) {
+  ordersCounter.textContent = data.length;
+}
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "Vous n'avez pas encore de commande.";
+    return;
+  }
+
+  data.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "order-card";
+
+    const title = document.createElement("h4");
+    title.textContent = "Commande #" + order.id;
+
+    const total = document.createElement("p");
+    total.textContent = "Total : " + order.total;
+
+    const status = document.createElement("span");
+    status.className = "status-badge";
+    status.textContent = order.status;
+
+    const date = document.createElement("p");
+    date.textContent = new Date(order.created_at).toLocaleDateString("fr-FR");
+
+    card.append(title, total, status, date);
+    container.appendChild(card);
+  });
+}
+async function loadCustomerRequests() {
+  const container = document.getElementById("customerRequests");
+  if (!container) {
+  console.error("Élément customerRequests introuvable dans index.html");
+  return;
+}
+
+  container.textContent = "Chargement de vos demandes...";
+
+  const { data, error } = await supabaseClient
+    .from("custom_requests")
+    .select("id, title, description, status, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Impossible de charger vos demandes.";
+    return;
+  }
+const requestsCounter = document.getElementById("requestsCount");
+
+if (requestsCounter) {
+  requestsCounter.textContent = data.length;
+}
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "Vous n'avez pas encore de demande personnalisée.";
+    return;
+  }
+
+  data.forEach(request => {
+    const card = document.createElement("div");
+    card.className = "request-card";
+
+    const title = document.createElement("h4");
+    title.textContent = request.title;
+
+    const description = document.createElement("p");
+    description.textContent = request.description || "Aucune description.";
+
+    const status = document.createElement("span");
+    status.className = "status-badge";
+
+const requestStatus = request.status.toLowerCase();
+
+if (requestStatus === "en attente") {
+  status.classList.add("status-pending");
+} else if (requestStatus === "en préparation") {
+  status.classList.add("status-preparing");
+} else if (requestStatus === "en cours") {
+  status.classList.add("status-progress");
+} else if (requestStatus === "terminée") {
+  status.classList.add("status-completed");
+}
+
+status.textContent = request.status;
+
+    const date = document.createElement("p");
+    date.textContent = new Date(request.created_at).toLocaleDateString("fr-FR");
+
+    card.append(title, description, status, date);
+    container.appendChild(card);
+  });
+}
+async function submitCustomRequest() {
+  const title = document.getElementById("requestTitle").value.trim();
+  const description = document.getElementById("requestDescription").value.trim();
+  const message = document.getElementById("requestMessage");
+
+  if (!title) {
+    message.textContent = "Entre le nom de l'article souhaité.";
+    return;
+  }
+
+  const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    message.textContent = "Connecte-toi pour envoyer une demande.";
+    return;
+  }
+
+  message.textContent = "Envoi en cours...";
+
+  const { error } = await supabaseClient
+    .from("custom_requests")
+    .insert({
+      user_id: user.id,
+      title: title,
+      description: description
+    });
+
+  if (error) {
+    message.textContent = "Erreur : " + error.message;
+    console.error("Erreur demande :", error);
+    return;
+  }
+
+  document.getElementById("requestTitle").value = "";
+  document.getElementById("requestDescription").value = "";
+
+  message.textContent = "Ta demande a bien été envoyée !";
+
+  await loadCustomerRequests();
 }
