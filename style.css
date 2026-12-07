@@ -1484,3 +1484,38 @@ select:focus {
 .stat-requests strong {
   color: #dc2626;
 }
+/* Icônes professionnelles SLEY-SHOP */
+.professional-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #dbeafe;
+  color: #1764c0;
+}
+
+.professional-icon svg {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+
+.stat-requests .professional-icon {
+  background: #ffe4e6;
+  color: #dc2626;
+}
+
+@media screen and (max-width: 600px) {
+  .professional-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .professional-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+}
