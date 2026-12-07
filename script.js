@@ -596,6 +596,44 @@ async function logoutCustomer() {
 
   message.textContent = "Vous êtes déconnecté.";
 }
+
+async function restoreCustomerSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    return;
+  }
+
+  const user = data.session.user;
+
+  document.getElementById("dashboardEmail").textContent = user.email;
+
+  document.querySelector(".customer-forms").classList.add("hidden");
+  document.getElementById("customerDashboard").classList.remove("hidden");
+
+  loadCustomerOrders();
+  loadCustomerRequests();
+}
+
+ async function logoutCustomer() {
+  const message = document.getElementById("customerMessage");
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    message.textContent = "Erreur lors de la déconnexion : " + error.message;
+    return;
+  }
+
+  document.getElementById("customerDashboard").classList.add("hidden");
+  document.querySelector(".customer-forms").classList.remove("hidden");
+
+  document.getElementById("customerEmail").value = "";
+  document.getElementById("customerPassword").value = "";
+  document.getElementById("dashboardEmail").textContent = "Adresse e-mail";
+
+  message.textContent = "Vous êtes déconnecté.";
+}
 async function loadCustomerOrders() {
   const container = document.getElementById("customerOrders");
   if (!container) {
@@ -753,4 +791,17 @@ async function submitCustomRequest() {
   message.textContent = "Ta demande a bien été envoyée !";
 
   await loadCustomerRequests();
+}
+document.addEventListener("DOMContentLoaded", function() {
+  restoreCustomerSession();
+});
+function returnToHome() {
+  document.getElementById("customerAccount").classList.add("hidden");
+
+  window.location.hash = "accueil";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
