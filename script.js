@@ -299,17 +299,44 @@ async function logoutAdmin() {
 // ===== VÉRIFIER LA SESSION ADMIN =====
 
 async function checkAdminSession() {
-  const { data } = await supabaseClient.auth.getSession();
+  const login = document.querySelector(".admin-login");
+  const panel = document.getElementById("adminPanel");
 
-  if (data.session) {
-    document.querySelector(".admin-login")?.classList.add("hidden");
-    document.getElementById("adminPanel")?.classList.remove("hidden");
+  if (!login || !panel) return;
+
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error("Erreur session admin :", error.message);
+    return;
+  }
+
+  const user = data.session?.user;
+
+  const isAdmin =
+    user?.email?.toLowerCase() === "kwelethara12@gmail.com";
+
+  if (isAdmin) {
+    login.classList.add("hidden");
+    panel.classList.remove("hidden");
+
+    await loadProducts();
+    await loadAdminOrders();
+  } else {
+    panel.classList.add("hidden");
+    login.classList.remove("hidden");
   }
 
   supabaseClient.auth.onAuthStateChange((event, session) => {
-    if (!session) {
-      document.getElementById("adminPanel")?.classList.add("hidden");
-      document.querySelector(".admin-login")?.classList.remove("hidden");
+    const adminConnected =
+      session?.user?.email?.toLowerCase() === "kwelethara12@gmail.com";
+
+    if (adminConnected) {
+      login.classList.add("hidden");
+      panel.classList.remove("hidden");
+    } else {
+      panel.classList.add("hidden");
+      login.classList.remove("hidden");
     }
   });
 }
