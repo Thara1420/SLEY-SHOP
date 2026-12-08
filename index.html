@@ -341,7 +341,44 @@
     <div id="adminProducts"></div>
 
 <!-- GESTION DES COMMANDES -->
-<div class="admin-orders-section">
+<div class="admin-orders-section"> 
+  <!-- STATISTIQUES ADMINISTRATEUR -->
+<div class="admin-stats">
+
+  <div class="admin-stat-card">
+    <span>📦</span>
+    <div>
+      <p>Total des commandes</p>
+      <h3 id="adminTotalOrders">0</h3>
+    </div>
+  </div>
+
+  <div class="admin-stat-card">
+    <span>⏳</span>
+    <div>
+      <p>Commandes en attente</p>
+      <h3 id="adminPendingOrders">0</h3>
+    </div>
+  </div>
+
+  <div class="admin-stat-card">
+    <span>✅</span>
+    <div>
+      <p>Commandes livrées</p>
+      <h3 id="adminDeliveredOrders">0</h3>
+    </div>
+  </div>
+
+  <div class="admin-stat-card">
+    <span>💰</span>
+    <div>
+      <p>Chiffre d'affaires</p>
+      <h3 id="adminRevenue">$0</h3>
+      <small id="adminRevenueFC">0 FC</small>
+    </div>
+  </div>
+
+</div>
   <h3>📦 GESTION DES COMMANDES</h3>
   <p>Consulte et gère les commandes de tes clients.</p>
 

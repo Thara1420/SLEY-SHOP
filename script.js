@@ -663,67 +663,31 @@ async function logoutCustomer() {
   message.textContent = "Vous êtes déconnecté.";
 }
 
-async function restoreCustomerSession() {
-  const { data, error } = await supabaseClient.auth.getSession();
+// ===== HISTORIQUE DES COMMANDES CLIENT =====
 
-  if (error || !data.session) {
-    return;
-  }
-
-  const user = data.session.user;
-
-  document.getElementById("dashboardEmail").textContent = user.email;
-
-  document.querySelector(".customer-forms").classList.add("hidden");
-  document.getElementById("customerDashboard").classList.remove("hidden");
-
-  loadCustomerOrders();
-  loadCustomerRequests();
-}
-
- async function logoutCustomer() {
-  const message = document.getElementById("customerMessage");
-
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    message.textContent = "Erreur lors de la déconnexion : " + error.message;
-    return;
-  }
-
-  document.getElementById("customerDashboard").classList.add("hidden");
-  document.querySelector(".customer-forms").classList.remove("hidden");
-
-  document.getElementById("customerEmail").value = "";
-  document.getElementById("customerPassword").value = "";
-  document.getElementById("dashboardEmail").textContent = "Adresse e-mail";
-
-  message.textContent = "Vous êtes déconnecté.";
-}
 async function loadCustomerOrders() {
   const container = document.getElementById("customerOrders");
-  if (!container) {
-  console.error("Élément customerOrders introuvable dans index.html");
-  return;
-}
+
+  if (!container) return;
 
   container.textContent = "Chargement de vos commandes...";
 
   const { data, error } = await supabaseClient
     .from("orders")
-    .select("id, total, status, created_at")
+    .select("id, total, status, created_at, payment_method, items")
     .order("created_at", { ascending: false });
 
   if (error) {
     container.textContent = "Erreur : " + error.message;
-console.error("Erreur commandes :", error);
+    console.error("Erreur commandes :", error);
     return;
   }
+
   const ordersCounter = document.getElementById("ordersCount");
 
-if (ordersCounter) {
-  ordersCounter.textContent = data.length;
-}
+  if (ordersCounter) {
+    ordersCounter.textContent = data.length;
+  }
 
   container.innerHTML = "";
 
@@ -739,26 +703,39 @@ if (ordersCounter) {
     const title = document.createElement("h4");
     title.textContent = "Commande #" + order.id;
 
+    const products = document.createElement("p");
+    products.textContent = "Produits : " + (order.items || []).map(item =>
+      `${item.name} x${item.quantity} — ${Number(item.price).toLocaleString("fr-FR")} $ / unité — Sous-total : ${(Number(item.price) * Number(item.quantity)).toLocaleString("fr-FR")} $`
+    ).join(" | ");
+
+    const payment = document.createElement("p");
+    payment.textContent = "Paiement : " + (order.payment_method || "Non renseigné");
+
     const total = document.createElement("p");
-    total.textContent = "Total : " + order.total;
+    total.textContent = "Total : " +
+      Number(order.total).toLocaleString("fr-FR") + " $ (" +
+      (Number(order.total) * 2300).toLocaleString("fr-FR") + " FC)";
 
     const status = document.createElement("span");
     status.className = "status-badge";
-    status.textContent = order.status;
+    status.textContent = order.status || "En attente";
 
     const date = document.createElement("p");
-    date.textContent = new Date(order.created_at).toLocaleDateString("fr-FR");
+    date.textContent = "Date : " +
+      new Date(order.created_at).toLocaleString("fr-FR");
 
-    card.append(title, total, status, date);
+    card.append(title, products, payment, total, status, date);
     container.appendChild(card);
   });
 }
+
+
+// ===== HISTORIQUE DES DEMANDES PERSONNALISÉES =====
+
 async function loadCustomerRequests() {
   const container = document.getElementById("customerRequests");
-  if (!container) {
-  console.error("Élément customerRequests introuvable dans index.html");
-  return;
-}
+
+  if (!container) return;
 
   container.textContent = "Chargement de vos demandes...";
 
@@ -769,13 +746,16 @@ async function loadCustomerRequests() {
 
   if (error) {
     container.textContent = "Impossible de charger vos demandes.";
+    console.error("Erreur demandes :", error);
     return;
   }
-const requestsCounter = document.getElementById("requestsCount");
 
-if (requestsCounter) {
-  requestsCounter.textContent = data.length;
-}
+  const requestsCounter = document.getElementById("requestsCount");
+
+  if (requestsCounter) {
+    requestsCounter.textContent = data.length;
+  }
+
   container.innerHTML = "";
 
   if (!data || data.length === 0) {
@@ -796,19 +776,19 @@ if (requestsCounter) {
     const status = document.createElement("span");
     status.className = "status-badge";
 
-const requestStatus = request.status.toLowerCase();
+    const requestStatus = (request.status || "En attente").toLowerCase();
 
-if (requestStatus === "en attente") {
-  status.classList.add("status-pending");
-} else if (requestStatus === "en préparation") {
-  status.classList.add("status-preparing");
-} else if (requestStatus === "en cours") {
-  status.classList.add("status-progress");
-} else if (requestStatus === "terminée") {
-  status.classList.add("status-completed");
-}
+    if (requestStatus === "en attente") {
+      status.classList.add("status-pending");
+    } else if (requestStatus === "en préparation") {
+      status.classList.add("status-preparing");
+    } else if (requestStatus === "en cours") {
+      status.classList.add("status-progress");
+    } else if (requestStatus === "terminée") {
+      status.classList.add("status-completed");
+    }
 
-status.textContent = request.status;
+    status.textContent = request.status || "En attente";
 
     const date = document.createElement("p");
     date.textContent = new Date(request.created_at).toLocaleDateString("fr-FR");
@@ -816,6 +796,27 @@ status.textContent = request.status;
     card.append(title, description, status, date);
     container.appendChild(card);
   });
+}
+
+
+// ===== RESTAURER LA SESSION CLIENT =====
+
+async function restoreCustomerSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    return;
+  }
+
+  const user = data.session.user;
+
+  document.getElementById("dashboardEmail").textContent = user.email;
+
+  document.querySelector(".customer-forms").classList.add("hidden");
+  document.getElementById("customerDashboard").classList.remove("hidden");
+
+  loadCustomerOrders();
+  loadCustomerRequests();
 }
 async function submitCustomRequest() {
   const title = document.getElementById("requestTitle").value.trim();
@@ -892,6 +893,28 @@ async function loadAdminOrders() {
   }
 
   container.innerHTML = "";
+  // STATISTIQUES ADMINISTRATEUR
+  const totalOrders = (data || []).length;
+
+  const pendingOrders = (data || []).filter(
+    order => order.status === "En attente"
+  ).length;
+
+  const deliveredOrders = (data || []).filter(
+    order => order.status === "Livrée"
+  ).length;
+
+  const revenue = (data || [])
+    .filter(order => order.status !== "Annulée")
+    .reduce((sum, order) => sum + Number(order.total || 0), 0);
+
+  document.getElementById("adminTotalOrders").textContent = totalOrders;
+  document.getElementById("adminPendingOrders").textContent = pendingOrders;
+  document.getElementById("adminDeliveredOrders").textContent = deliveredOrders;
+  document.getElementById("adminRevenue").textContent =
+    revenue.toLocaleString("fr-FR") + " $";
+  document.getElementById("adminRevenueFC").textContent =
+    (revenue * 2300).toLocaleString("fr-FR") + " FC";
 
   if (!data || data.length === 0) {
     container.textContent = "Aucune commande pour le moment.";
