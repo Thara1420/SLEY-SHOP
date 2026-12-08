@@ -1705,3 +1705,83 @@ select:focus {
   color: #1764c0;
   font-weight: 800;
 }
+/* GESTION DES COMMANDES ADMIN */
+.admin-orders-section {
+  width: 100%;
+  margin-top: 35px;
+  padding: 25px;
+  box-sizing: border-box;
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+}
+
+.admin-orders-section h3 {
+  color: #123b75;
+  font-size: 22px;
+  font-weight: 900;
+  margin: 0 0 8px;
+}
+
+.admin-orders-section > p {
+  color: #64748b;
+  margin-bottom: 22px;
+}
+
+#adminOrders {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.admin-order-card {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dbeafe;
+  border-left: 5px solid #1764c0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(23, 100, 192, 0.06);
+  overflow-wrap: anywhere;
+}
+
+.admin-order-card h4 {
+  color: #123b75;
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+
+.admin-order-card p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 7px 0;
+}
+
+.admin-order-card select {
+  width: 100%;
+  max-width: 300px;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #123b75;
+  font-weight: 700;
+}
+
+@media screen and (max-width: 600px) {
+  .admin-orders-section {
+    padding: 16px 12px;
+  }
+
+  .admin-orders-section h3 {
+    font-size: 19px;
+  }
+
+  .admin-order-card {
+    padding: 16px 12px;
+  }
+}

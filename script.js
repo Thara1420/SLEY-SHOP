@@ -281,6 +281,7 @@ async function loginAdmin() {
 
   message.textContent = "";
   await loadProducts();
+  await loadAdminOrders();
 
   alert("Bienvenue dans l'administration SLEY SHOP !");
 }
@@ -842,4 +843,89 @@ function returnToHome() {
     top: 0,
     behavior: "smooth"
   });
+  // CHARGEMENT DES COMMANDES DANS L'ADMINISTRATION
+async function loadAdminOrders() {
+  const container = document.getElementById("adminOrders");
+
+  if (!container) return;
+
+  container.textContent = "Chargement des commandes...";
+
+  const { data, error } = await supabaseClient
+    .from("orders")
+    .select("id, customer_name, customer_phone, payment_method, items, total, status, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "Aucune commande pour le moment.";
+    return;
+  }
+
+  data.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "admin-order-card";
+
+    const title = document.createElement("h4");
+    title.textContent = "Commande #" + order.id;
+
+    const customer = document.createElement("p");
+    customer.textContent = "Client : " + (order.customer_name || "Non renseigné");
+
+    const phone = document.createElement("p");
+    phone.textContent = "Téléphone : " + (order.customer_phone || "Non renseigné");
+
+    const payment = document.createElement("p");
+    payment.textContent = "Paiement : " + (order.payment_method || "Non renseigné");
+
+    const products = document.createElement("p");
+    products.textContent = "Produits : " + (order.items || []).map(item =>
+      `${item.name} x${item.quantity}`
+    ).join(", ");
+
+    const total = document.createElement("p");
+    total.textContent = "Total : " + order.total + " $";
+
+    const date = document.createElement("p");
+    date.textContent = "Date : " + new Date(order.created_at).toLocaleString("fr-FR");
+
+    const status = document.createElement("select");
+
+    ["En attente", "Confirmée", "Expédiée", "Livrée", "Annulée"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      status.appendChild(option);
+    });
+
+    status.value = order.status || "En attente";
+
+    status.addEventListener("change", async () => {
+      await updateAdminOrderStatus(order.id, status.value);
+    });
+
+    card.append(title, customer, phone, payment, products, total, date, status);
+    container.appendChild(card);
+  });
+}
+
+// MODIFICATION DU STATUT D'UNE COMMANDE
+async function updateAdminOrderStatus(orderId, newStatus) {
+  const { error } = await supabaseClient
+    .from("orders")
+    .update({ status: newStatus })
+    .eq("id", orderId);
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  alert("Statut de la commande mis à jour !");
 }
