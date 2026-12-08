@@ -173,7 +173,7 @@ function toggleCart() {
 
 // ===== COMMANDES WHATSAPP =====
 
-function checkout() {
+async function checkout() {
   if (cart.length === 0) {
     alert("Votre panier est vide !");
     return;
@@ -188,25 +188,63 @@ function checkout() {
     return;
   }
 
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert("Connectez-vous à votre espace client avant de commander.");
+    return;
+  }
+
   const total = cart.reduce(
     (sum, item) => sum + item.price * item.quantity, 0
   );
+
+  const items = cart.map(item => ({
+    name: item.name,
+    price: Number(item.price),
+    quantity: Number(item.quantity)
+  }));
+
+  const whatsappWindow = window.open("about:blank", "_blank");
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .insert({
+      user_id: userData.user.id,
+      customer_name: name,
+      customer_phone: phone,
+      payment_method: payment,
+      items: items,
+      total: total,
+      status: "En attente"
+    });
+
+  if (error) {
+    if (whatsappWindow) whatsappWindow.close();
+    alert("Erreur lors de l'enregistrement : " + error.message);
+    return;
+  }
 
   let message = `Bonjour SLEY SHOP ! Je souhaite passer une commande.\n\n`;
   message += `Nom : ${name}\nTéléphone : ${phone}\n`;
   message += `Moyen de paiement : ${payment}\n\nMES PRODUITS :\n`;
 
-  cart.forEach(item => {
+  items.forEach(item => {
     message += `- ${item.name} x${item.quantity} : ${item.price * item.quantity} $\n`;
   });
 
   message += `\nTOTAL : ${total} $ (${formatFC(total)})`;
   message += "\nMerci de confirmer la disponibilité et les modalités de paiement.";
 
-  window.open(
-    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,
-    "_blank"
-  );
+  const whatsappURL =
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+  if (whatsappWindow) {
+    whatsappWindow.location.href = whatsappURL;
+  } else {
+    alert("Commande enregistrée ! Ouvrez WhatsApp pour terminer.");
+  }
 }
 
 // ===== CONNEXION ADMINISTRATEUR SUPABASE =====
