@@ -839,11 +839,14 @@ function returnToHome() {
 
   window.location.hash = "accueil";
 
+ 
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
-  // CHARGEMENT DES COMMANDES DANS L'ADMINISTRATION
+}
+
+// CHARGEMENT DES COMMANDES DANS L'ADMINISTRATION
 async function loadAdminOrders() {
   const container = document.getElementById("adminOrders");
 
