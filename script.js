@@ -915,12 +915,12 @@ async function loadAdminOrders() {
     payment.textContent = "Paiement : " + (order.payment_method || "Non renseigné");
 
     const products = document.createElement("p");
-    products.textContent = "Produits : " + (order.items || []).map(item =>
-      `${item.name} x${item.quantity}`
-    ).join(", ");
+   products.textContent = "Produits : " + (order.items || []).map(item =>
+  `${item.name} x${item.quantity} — ${Number(item.price).toLocaleString("fr-FR")} $ / unité — Sous-total : ${(Number(item.price) * Number(item.quantity)).toLocaleString("fr-FR")} $`
+).join(" | ");
 
     const total = document.createElement("p");
-    total.textContent = "Total : " + order.total + " $";
+    total.textContent = "Total : " + Number(order.total).toLocaleString("fr-FR") + " $ (" + (Number(order.total) * 2300).toLocaleString("fr-FR") + " FC)";
 
     const date = document.createElement("p");
     date.textContent = "Date : " + new Date(order.created_at).toLocaleString("fr-FR");
