@@ -332,6 +332,13 @@
 
     <input id="adminPrice" type="number" placeholder="Prix en dollars">
     <input type="url" id="adminImage" placeholder="Colle le lien de la photo du produit">
+    <input
+  type="file"
+  id="adminImages"
+  accept="image/*"
+  multiple
+>
+<small>Choisis jusqu'à 4 photos pour ce produit.</small>
     <textarea id="adminDescription" placeholder="Description du produit"></textarea>
 
     <button class="main-button" onclick="addProduct()">

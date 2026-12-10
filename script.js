@@ -37,6 +37,7 @@ function convertProduct(row) {
     category: row.category || "Accessoires",
     price: Number(row.price_usd),
     image: row.image_url || "",
+    images_urls: Array.isArray(row.images_urls) ? row.images_urls : [],
     description: row.description || "",
     emoji: "🛍️"
   };
@@ -83,30 +84,62 @@ function renderProducts() {
     return;
   }
 
-  grid.innerHTML = filtered.map(product => `
-    <article class="product-card">
-      <div class="product-image">
-        ${product.image
-          ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}"
-               onerror="this.style.display='none'">`
-          : `<span class="product-emoji">${product.emoji}</span>`
-        }
-      </div>
-      <div class="product-info">
-        <h3>${escapeHTML(product.name)}</h3>
-        <p class="product-category">${escapeHTML(product.category)}</p>
-        <p class="product-description">${escapeHTML(product.description || "")}</p>
-        <p class="product-price">${product.price.toLocaleString("en-US")} $</p>
-        <p class="product-fc">${formatFC(product.price)}</p>
-        <button class="add-button" onclick="addToCart(${product.id})">
-          Ajouter au panier
-        </button>
-        <button class="main-button" onclick="showProductDetails(${product.id})">
-  Voir les détails
-</button>
-      </div>
-    </article>
-  `).join("");
+  grid.innerHTML = filtered.map(product => {
+    const images = Array.isArray(product.images_urls) && product.images_urls.length
+      ? product.images_urls.slice(0, 4)
+      : product.image ? [product.image] : [];
+
+    return `
+      <article class="product-card">
+        <div class="product-image">
+          ${images.length
+            ? images.map((url, index) => `
+                <img
+                  class="product-slide ${index === 0 ? "active" : ""}"
+                  src="${escapeHTML(url)}"
+                  alt="${escapeHTML(product.name)}"
+                  onerror="this.style.display='none'">
+              `).join("")
+            : `<span class="product-emoji">${product.emoji || "🛍️"}</span>`
+          }
+        </div>
+
+        <div class="product-info">
+          <h3>${escapeHTML(product.name)}</h3>
+          <p class="product-category">${escapeHTML(product.category)}</p>
+          <p class="product-description">${escapeHTML(product.description || "")}</p>
+          <p class="product-price">${product.price.toLocaleString("en-US")} $</p>
+          <p class="product-fc">${formatFC(product.price)}</p>
+
+          <button class="add-button" onclick="addToCart(${product.id})">
+            Ajouter au panier
+          </button>
+
+          <button class="main-button" onclick="showProductDetails(${product.id})">
+            Voir les détails
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  if (window.sleyImageTimer) {
+    clearInterval(window.sleyImageTimer);
+  }
+
+  window.sleyImageTimer = setInterval(() => {
+    document.querySelectorAll(".product-image").forEach(container => {
+      const slides = container.querySelectorAll(".product-slide");
+      if (slides.length < 2) return;
+
+      let active = Array.from(slides).findIndex(slide =>
+        slide.classList.contains("active")
+      );
+
+      slides[active]?.classList.remove("active");
+      slides[(active + 1) % slides.length].classList.add("active");
+    });
+  }, 3000);
 }
 
 // ===== PANIER =====
@@ -350,20 +383,63 @@ async function addProduct() {
   const price = Number(document.getElementById("adminPrice").value);
   const image = document.getElementById("adminImage").value.trim();
 
+  const fileInput = document.getElementById("adminImages");
+  const files = Array.from(fileInput.files);
+
   if (!name || !Number.isFinite(price) || price <= 0) {
     alert("Entre un nom et un prix valide.");
     return;
   }
 
+  if (files.length + (image ? 1 : 0) > 4) {
+    alert("Maximum 4 photos par produit.");
+    return;
+  }
+
+  if (files.some(file => !file.type.startsWith("image/"))) {
+    alert("Sélectionne uniquement des images.");
+    return;
+  }
+
+  const uploadedUrls = [];
+
+  for (const file of files) {
+    const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, "-");
+    const filePath = `${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from("product-images")
+      .upload(filePath, file);
+
+    if (uploadError) {
+      alert("Erreur d'envoi de la photo : " + uploadError.message);
+      return;
+    }
+
+    const { data } = supabaseClient
+      .storage
+      .from("product-images")
+      .getPublicUrl(filePath);
+
+    uploadedUrls.push(data.publicUrl);
+  }
+
+  const imageUrls = image
+    ? [image, ...uploadedUrls]
+    : uploadedUrls;
+
   const { error } = await supabaseClient
     .from("products")
     .insert({
-  name,
-  category,
-  price_usd: price,
-  image_url: image,
-  description: description
-});
+      name,
+      category,
+      price_usd: price,
+      image_url: imageUrls[0] || "",
+      images_urls: imageUrls,
+      description
+    });
+
   if (error) {
     alert("Erreur : " + error.message);
     return;
@@ -373,8 +449,10 @@ async function addProduct() {
   document.getElementById("adminDescription").value = "";
   document.getElementById("adminPrice").value = "";
   document.getElementById("adminImage").value = "";
+  fileInput.value = "";
 
   await loadProducts();
+
   alert("Produit ajouté avec succès !");
 }
 
@@ -981,4 +1059,6 @@ async function updateAdminOrderStatus(orderId, newStatus) {
   }
 
   alert("Statut de la commande mis à jour !");
+
+  await loadAdminOrders();
 }
