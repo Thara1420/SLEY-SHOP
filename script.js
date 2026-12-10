@@ -960,6 +960,7 @@ async function loadAdminOrders() {
   const { data, error } = await supabaseClient
     .from("orders")
     .select("id, customer_name, customer_phone, payment_method, items, total, status, created_at")
+    .eq("archived", false)
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -1039,6 +1040,18 @@ async function loadAdminOrders() {
     });
 
     card.append(title, customer, phone, payment, products, total, date, status);
+
+if (order.status === "Livrée") {
+  const archiveButton = document.createElement("button");
+  archiveButton.textContent = "📁 Archiver cette commande";
+  archiveButton.className = "main-button";
+
+  archiveButton.addEventListener("click", async () => {
+    await archiveAdminOrder(order.id);
+  });
+
+  card.appendChild(archiveButton);
+}
     container.appendChild(card);
   });
 }
@@ -1058,4 +1071,79 @@ async function updateAdminOrderStatus(orderId, newStatus) {
   alert("Statut de la commande mis à jour !");
 
   await loadAdminOrders();
+}
+async function archiveAdminOrder(orderId) {
+  const confirmation = confirm(
+    "Veux-tu vraiment archiver cette commande ?"
+  );
+
+  if (!confirmation) return;
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .update({ archived: true })
+    .eq("id", orderId)
+    .eq("status", "Livrée");
+
+  if (error) {
+    alert("Erreur lors de l'archivage : " + error.message);
+    return;
+  }
+
+  alert("Commande archivée avec succès !");
+
+  await loadAdminOrders();
+}
+async function toggleAdminArchive() {
+  const container = document.getElementById("adminArchivedOrders");
+  const button = document.getElementById("archiveToggleButton");
+
+  if (container.hidden) {
+    container.hidden = false;
+    button.textContent = "📁 Cacher les archives";
+    await loadAdminArchivedOrders();
+  } else {
+    container.hidden = true;
+    button.textContent = "📁 Voir les archives";
+  }
+}
+
+async function loadAdminArchivedOrders() {
+  const container = document.getElementById("adminArchivedOrders");
+
+  container.textContent = "Chargement des archives...";
+
+  const { data, error } = await supabaseClient
+    .from("orders")
+    .select("id, customer_name, customer_phone, total, status, created_at")
+    .eq("archived", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "Aucune commande archivée.";
+    return;
+  }
+
+  data.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "admin-order-card";
+
+    card.innerHTML = `
+      <h4>Commande #${order.id}</h4>
+      <p>Client : ${order.customer_name || "Non renseigné"}</p>
+      <p>Téléphone : ${order.customer_phone || "Non renseigné"}</p>
+      <p>Total : ${Number(order.total).toLocaleString("fr-FR")} $</p>
+      <p>Statut : ${order.status}</p>
+      <p>Date : ${new Date(order.created_at).toLocaleString("fr-FR")}</p>
+    `;
+
+    container.appendChild(card);
+  });
 }
