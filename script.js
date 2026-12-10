@@ -221,13 +221,10 @@ async function checkout() {
     return;
   }
 
-  const { data: userData, error: userError } =
+  const { data: userData } =
     await supabaseClient.auth.getUser();
 
-  if (userError || !userData.user) {
-    alert("Connectez-vous à votre espace client avant de commander.");
-    return;
-  }
+  const user = userData?.user || null;
 
   const total = cart.reduce(
     (sum, item) => sum + item.price * item.quantity, 0
@@ -244,7 +241,7 @@ async function checkout() {
   const { error } = await supabaseClient
     .from("orders")
     .insert({
-      user_id: userData.user.id,
+      user_id: user ? user.id : null,
       customer_name: name,
       customer_phone: phone,
       payment_method: payment,
