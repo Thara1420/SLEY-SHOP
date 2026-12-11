@@ -115,7 +115,7 @@ function renderProducts() {
             Ajouter au panier
           </button>
 
-          <button class="main-button" onclick="showProductDetails(${product.id})">
+          <button class="details-button" onclick="showProductDetails(${product.id})">
             Voir les détails
           </button>
         </div>
@@ -1155,7 +1155,7 @@ async function loadAdminArchivedOrders() {
     // BOUTON RESTAURER
     const restoreButton = document.createElement("button");
     restoreButton.textContent = "↩️ Restaurer";
-    restoreButton.className = "main-button";
+    restoreButton.className = "main-button restore-button";
 
     restoreButton.addEventListener("click", async () => {
       if (!confirm("Veux-tu restaurer cette commande ?")) return;
@@ -1181,7 +1181,7 @@ async function loadAdminArchivedOrders() {
     // BOUTON SUPPRIMER
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "🗑️ Supprimer";
-    deleteButton.className = "main-button";
+    deleteButton.className = "main-button delete-button";
 
     deleteButton.addEventListener("click", async () => {
       if (!confirm("ATTENTION ! Supprimer définitivement cette commande ?")) return;
