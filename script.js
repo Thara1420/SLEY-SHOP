@@ -1055,7 +1055,32 @@ if (order.status === "Livrée") {
     container.appendChild(card);
   });
 }
+// ARCHIVER UNE COMMANDE LIVRÉE
+async function archiveAdminOrder(orderId) {
+  const confirmation = confirm(
+    "Veux-tu vraiment archiver cette commande ?"
+  );
 
+  if (!confirmation) return;
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .update({
+      archived: true,
+      archived_at: new Date().toISOString()
+    })
+    .eq("id", orderId)
+    .eq("status", "Livrée");
+
+  if (error) {
+    alert("Erreur lors de l'archivage : " + error.message);
+    return;
+  }
+
+  alert("Commande archivée avec succès !");
+
+  await loadAdminOrders();
+}
 // MODIFICATION DU STATUT D'UNE COMMANDE
 async function updateAdminOrderStatus(orderId, newStatus) {
   const { error } = await supabaseClient
@@ -1072,42 +1097,6 @@ async function updateAdminOrderStatus(orderId, newStatus) {
 
   await loadAdminOrders();
 }
-async function archiveAdminOrder(orderId) {
-  const confirmation = confirm(
-    "Veux-tu vraiment archiver cette commande ?"
-  );
-
-  if (!confirmation) return;
-
-  const { error } = await supabaseClient
-    .from("orders")
-    .update({ archived: true })
-    .eq("id", orderId)
-    .eq("status", "Livrée");
-
-  if (error) {
-    alert("Erreur lors de l'archivage : " + error.message);
-    return;
-  }
-
-  alert("Commande archivée avec succès !");
-
-  await loadAdminOrders();
-}
-async function toggleAdminArchive() {
-  const container = document.getElementById("adminArchivedOrders");
-  const button = document.getElementById("archiveToggleButton");
-
-  if (container.hidden) {
-    container.hidden = false;
-    button.textContent = "📁 Cacher les archives";
-    await loadAdminArchivedOrders();
-  } else {
-    container.hidden = true;
-    button.textContent = "📁 Voir les archives";
-  }
-}
-
 async function loadAdminArchivedOrders() {
   const container = document.getElementById("adminArchivedOrders");
 
@@ -1115,7 +1104,7 @@ async function loadAdminArchivedOrders() {
 
   const { data, error } = await supabaseClient
     .from("orders")
-    .select("id, customer_name, customer_phone, total, status, created_at")
+    .select("id, customer_name, customer_phone, total, status, created_at, archived_at")
     .eq("archived", true)
     .order("created_at", { ascending: false });
 
@@ -1147,3 +1136,63 @@ async function loadAdminArchivedOrders() {
     container.appendChild(card);
   });
 }
+// BOUTON RESTAURER
+const restoreButton = document.createElement("button");
+restoreButton.textContent = "↩️ Restaurer";
+restoreButton.className = "main-button";
+
+restoreButton.addEventListener("click", async () => {
+  const confirmation = confirm(
+    "Veux-tu restaurer cette commande ?"
+  );
+
+  if (!confirmation) return;
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .update({
+      archived: false,
+      archived_at: null
+    })
+    .eq("id", order.id);
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  alert("Commande restaurée !");
+  await loadAdminArchivedOrders();
+  await loadAdminOrders();
+});
+
+card.appendChild(restoreButton);
+// BOUTON SUPPRIMER DÉFINITIVEMENT
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "🗑️ Supprimer";
+deleteButton.className = "main-button";
+
+deleteButton.addEventListener("click", async () => {
+  const confirmation = confirm(
+    "ATTENTION ! Cette commande sera supprimée définitivement. Continuer ?"
+  );
+
+  if (!confirmation) return;
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .delete()
+    .eq("id", order.id)
+    .eq("archived", true);
+
+  if (error) {
+    alert("Erreur lors de la suppression : " + error.message);
+    return;
+  }
+
+  alert("Commande supprimée définitivement !");
+  await loadAdminArchivedOrders();
+  await loadAdminOrders();
+});
+
+card.appendChild(deleteButton);
