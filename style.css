@@ -475,10 +475,21 @@ footer .logo {
 
 .cart-item {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 13px 0;
-  border-bottom: 1px solid #eee;
+  gap: 14px;
+  padding: 18px 14px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border: 1px solid #e9eef5;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cart-item:hover {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
 }
 
 .cart-item button {
@@ -2250,31 +2261,47 @@ select:focus {
 
 /* VERSION MOBILE */
 @media (max-width: 700px) {
+
   .header {
-    padding: 14px;
+    height: auto;
+    min-height: 65px;
+    padding: 12px 4%;
     flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  .header nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 22px;
-  }
-
-  .header nav a {
-    font-size: 13px;
+    justify-content: space-between;
+    gap: 14px;
   }
 
   .logo {
     font-size: 23px;
   }
 
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+  }
+
   .account-button,
   .cart-button {
-    padding: 9px 12px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    font-size: 18px;
+  }
+
+  .header nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .header nav a {
     font-size: 13px;
+    padding: 7px 9px;
   }
 }
 /* BANNIERE PREMIUM SLEY-SHOP */
@@ -2938,4 +2965,175 @@ footer > p:last-child {
 .account-button,
 .cart-button {
   flex-shrink: 0;
+}
+/* GRILLE PRODUITS SUR MOBILE */
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+} 
+/* QUANTITÉS DU PANIER SLEY-SHOP */
+.cart-quantity {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 10px;
+  background: #f1f6fd;
+  border: 1px solid #dce8f7;
+  border-radius: 10px;
+}
+
+.cart-quantity button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: #1769D2;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cart-quantity button:hover {
+  background: #0f4fa8;
+  transform: scale(1.08);
+}
+
+.cart-quantity span {
+  min-width: 20px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #172b4d;
+}
+/* BOUTON SUPPRIMER DU PANIER */
+.cart-item > button {
+  padding: 8px 12px;
+  border: 1px solid #fee2e2;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cart-item > button:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+/* TOTAL DU PANIER */
+.cart-total {
+  margin: 18px 0;
+  padding: 18px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  color: #174ea6;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: right;
+  line-height: 1.6;
+}
+/* BOUTON VIDER LE PANIER */
+#cartItems + .delete-button {
+  width: 100%;
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border: 1px solid #fee2e2;
+  border-radius: 9px;
+  background: #fff5f5;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#cartItems + .delete-button:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+/* FORMULAIRE DE COMMANDE */
+#customerName,
+#customerPhone,
+#paymentMethod {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  margin: 8px 0;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #172b4d;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#customerName:focus,
+#customerPhone:focus,
+#paymentMethod:focus {
+  border-color: #1769D2;
+  box-shadow: 0 0 0 3px rgba(23, 105, 210, 0.12);
+}
+/* PANIER PREMIUM - VERSION MOBILE */
+@media (max-width: 600px) {
+
+  #cartItems {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .cart-item {
+    flex-wrap: wrap;
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  .cart-item > div:first-child {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .cart-quantity {
+    gap: 8px;
+    padding: 5px 8px;
+  }
+
+  .cart-quantity button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cart-item > button {
+    padding: 9px 12px;
+  }
+
+  .cart-total {
+    padding: 16px;
+    font-size: 17px;
+  }
+}
+/* VALIDATION DE COMMANDE - MOBILE */
+@media (max-width: 600px) {
+
+  #cartItems ~ .full-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
 }

@@ -163,6 +163,30 @@ function removeFromCart(id) {
   cart = cart.filter(item => item.id !== id);
   updateCart();
 }
+function clearCart() {
+  if (cart.length === 0) return;
+
+  if (!confirm("Voulez-vous vraiment vider tout le panier ?")) {
+    return;
+  }
+
+  cart = [];
+  updateCart();
+}
+function changeCartQuantity(id, change) {
+  const item = cart.find(item => item.id === id);
+
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    removeFromCart(id);
+    return;
+  }
+
+  updateCart();
+}
 
 function updateCart() {
   const countElement = document.getElementById("cartCount");
@@ -181,8 +205,15 @@ function updateCart() {
         <div class="cart-item">
           <div>
             <strong>${escapeHTML(item.name)}</strong><br>
-            ${item.quantity} × ${item.price} $
+            ${item.price} $ × ${item.quantity}
           </div>
+
+          <div class="cart-quantity">
+            <button onclick="changeCartQuantity(${item.id}, -1)">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeCartQuantity(${item.id}, 1)">+</button>
+          </div>
+
           <button onclick="removeFromCart(${item.id})">Supprimer</button>
         </div>
       `).join("");
