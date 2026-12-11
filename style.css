@@ -40,24 +40,32 @@ button {
 }
 
 .header {
-  height: 78px;
-  padding: 0 7%;
+  min-height: 76px;
+  padding: 0 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  background: white;
-  box-shadow: 0 3px 18px #0000000c;
+  gap: 22px;
+  background: #ffffff;
+  border-bottom: 1px solid #edf0f5;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
 }
 
 .logo {
-  font-size: 25px;
+  font-size: 27px;
   font-weight: 900;
-  color: var(--blue);
-  letter-spacing: -1px;
+  color: #1769D2;
+  letter-spacing: -1.2px;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.logo:hover {
+  opacity: 0.85;
 }
 
 .logo span {
@@ -72,6 +80,16 @@ button {
 .header nav a {
   font-weight: 600;
   font-size: 14px;
+  color: #344054;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.header nav a:hover {
+  color: #1769D2;
+  background: #EFF6FF;
 }
 
 .header nav a:hover {
@@ -2186,14 +2204,27 @@ select:focus {
 
 .account-button,
 .cart-button {
-  min-height: 45px;
-  padding: 10px 17px;
-  border: none;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 800;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #1769D2;
+  font-size: 19px;
+  font-weight: 600;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: all 0.2s ease;
+}
+
+.account-button:hover,
+.cart-button:hover {
+  background: #EFF6FF;
+  border-color: #1769D2;
+  transform: translateY(-2px);
 }
 
 .account-button {
@@ -2883,4 +2914,28 @@ footer > p:last-child {
   color: #687386;
   line-height: 1.5;
   margin-bottom: 12px;
+}
+/* IDENTITE DU LOGO SLEY-SHOP */
+.logo span {
+  color: #E53945;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-left: 3px;
+  vertical-align: middle;
+}
+/* ALIGNEMENT DES ICONES DU HEADER */
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* COMPTE ET PANIER */
+.account-button,
+.cart-button {
+  flex-shrink: 0;
 }
