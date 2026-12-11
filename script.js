@@ -1133,66 +1133,58 @@ async function loadAdminArchivedOrders() {
       <p>Date : ${new Date(order.created_at).toLocaleString("fr-FR")}</p>
     `;
 
+    // BOUTON RESTAURER
+    const restoreButton = document.createElement("button");
+    restoreButton.textContent = "↩️ Restaurer";
+    restoreButton.className = "main-button";
+
+    restoreButton.addEventListener("click", async () => {
+      if (!confirm("Veux-tu restaurer cette commande ?")) return;
+
+      const { error } = await supabaseClient
+        .from("orders")
+        .update({ archived: false, archived_at: null })
+        .eq("id", order.id)
+        .eq("archived", true);
+
+      if (error) {
+        alert("Erreur : " + error.message);
+        return;
+      }
+
+      alert("Commande restaurée !");
+      await loadAdminArchivedOrders();
+      await loadAdminOrders();
+    });
+
+    card.appendChild(restoreButton);
+
+    // BOUTON SUPPRIMER
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "🗑️ Supprimer";
+    deleteButton.className = "main-button";
+
+    deleteButton.addEventListener("click", async () => {
+      if (!confirm("ATTENTION ! Supprimer définitivement cette commande ?")) return;
+
+      const { error } = await supabaseClient
+        .from("orders")
+        .delete()
+        .eq("id", order.id)
+        .eq("archived", true);
+
+      if (error) {
+        alert("Erreur lors de la suppression : " + error.message);
+        return;
+      }
+
+      alert("Commande supprimée définitivement !");
+      await loadAdminArchivedOrders();
+      await loadAdminOrders();
+    });
+
+    card.appendChild(deleteButton);
+
     container.appendChild(card);
   });
 }
-// BOUTON RESTAURER
-const restoreButton = document.createElement("button");
-restoreButton.textContent = "↩️ Restaurer";
-restoreButton.className = "main-button";
-
-restoreButton.addEventListener("click", async () => {
-  const confirmation = confirm(
-    "Veux-tu restaurer cette commande ?"
-  );
-
-  if (!confirmation) return;
-
-  const { error } = await supabaseClient
-    .from("orders")
-    .update({
-      archived: false,
-      archived_at: null
-    })
-    .eq("id", order.id);
-
-  if (error) {
-    alert("Erreur : " + error.message);
-    return;
-  }
-
-  alert("Commande restaurée !");
-  await loadAdminArchivedOrders();
-  await loadAdminOrders();
-});
-
-card.appendChild(restoreButton);
-// BOUTON SUPPRIMER DÉFINITIVEMENT
-const deleteButton = document.createElement("button");
-deleteButton.textContent = "🗑️ Supprimer";
-deleteButton.className = "main-button";
-
-deleteButton.addEventListener("click", async () => {
-  const confirmation = confirm(
-    "ATTENTION ! Cette commande sera supprimée définitivement. Continuer ?"
-  );
-
-  if (!confirmation) return;
-
-  const { error } = await supabaseClient
-    .from("orders")
-    .delete()
-    .eq("id", order.id)
-    .eq("archived", true);
-
-  if (error) {
-    alert("Erreur lors de la suppression : " + error.message);
-    return;
-  }
-
-  alert("Commande supprimée définitivement !");
-  await loadAdminArchivedOrders();
-  await loadAdminOrders();
-});
-
-card.appendChild(deleteButton);
