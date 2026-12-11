@@ -93,15 +93,15 @@ function renderProducts() {
       <article class="product-card">
         <div class="product-image">
           ${images.length
-            ? images.map((url, index) => `
+        ? images.map((url, index) => `
                 <img
                   class="product-slide ${index === 0 ? "active" : ""}"
                   src="${escapeHTML(url)}"
                   alt="${escapeHTML(product.name)}"
                   onerror="this.style.display='none'">
               `).join("")
-            : `<span class="product-emoji">${product.emoji || "🛍️"}</span>`
-          }
+        : `<span class="product-emoji">${product.emoji || "🛍️"}</span>`
+      }
         </div>
 
         <div class="product-info">
@@ -153,7 +153,7 @@ function addToCart(id) {
   if (existing) {
     existing.quantity++;
   } else {
-    cart.push({...product, quantity: 1});
+    cart.push({ ...product, quantity: 1 });
   }
 
   updateCart();
@@ -301,10 +301,10 @@ async function loginAdmin() {
     return;
   }
   if (data.user.email.toLowerCase() !== "kwelethara12@gmail.com") {
-  await supabaseClient.auth.signOut();
-  message.textContent = "Accès réservé à l'administrateur.";
-  return;
-}
+    await supabaseClient.auth.signOut();
+    message.textContent = "Accès réservé à l'administrateur.";
+    return;
+  }
 
   document.querySelector(".admin-login").classList.add("hidden");
   document.getElementById("adminPanel").classList.remove("hidden");
@@ -587,11 +587,11 @@ function showProductDetails(productId) {
         <h2>${escapeHTML(product.name)}</h2>
 
         ${product.image
-          ? `<img src="${escapeHTML(product.image)}"
+      ? `<img src="${escapeHTML(product.image)}"
               style="width:100%;max-height:280px;object-fit:contain;"
               alt="${escapeHTML(product.name)}">`
-          : `<div style="font-size:70px;">${product.emoji || "🛍️"}</div>`
-        }
+      : `<div style="font-size:70px;">${product.emoji || "🛍️"}</div>`
+    }
 
         <p><strong>Catégorie :</strong>
           ${escapeHTML(product.category)}</p>
@@ -712,7 +712,7 @@ async function loginCustomer() {
   forms.classList.add("hidden");
   dashboard.classList.remove("hidden");
   loadCustomerOrders();
-loadCustomerRequests();
+  loadCustomerRequests();
 
   message.textContent = "Bienvenue dans votre compte SLEY-SHOP !";
 }
@@ -934,7 +934,7 @@ async function submitCustomRequest() {
 
   await loadCustomerRequests();
 }
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
   restoreCustomerSession();
 });
 function returnToHome() {
@@ -942,7 +942,7 @@ function returnToHome() {
 
   window.location.hash = "accueil";
 
- 
+
   window.scrollTo({
     top: 0,
     behavior: "smooth"
@@ -1014,9 +1014,9 @@ async function loadAdminOrders() {
     payment.textContent = "Paiement : " + (order.payment_method || "Non renseigné");
 
     const products = document.createElement("p");
-   products.textContent = "Produits : " + (order.items || []).map(item =>
-  `${item.name} x${item.quantity} — ${Number(item.price).toLocaleString("fr-FR")} $ / unité — Sous-total : ${(Number(item.price) * Number(item.quantity)).toLocaleString("fr-FR")} $`
-).join(" | ");
+    products.textContent = "Produits : " + (order.items || []).map(item =>
+      `${item.name} x${item.quantity} — ${Number(item.price).toLocaleString("fr-FR")} $ / unité — Sous-total : ${(Number(item.price) * Number(item.quantity)).toLocaleString("fr-FR")} $`
+    ).join(" | ");
 
     const total = document.createElement("p");
     total.textContent = "Total : " + Number(order.total).toLocaleString("fr-FR") + " $ (" + (Number(order.total) * 2300).toLocaleString("fr-FR") + " FC)";
@@ -1041,17 +1041,17 @@ async function loadAdminOrders() {
 
     card.append(title, customer, phone, payment, products, total, date, status);
 
-if (order.status === "Livrée") {
-  const archiveButton = document.createElement("button");
-  archiveButton.textContent = "📁 Archiver cette commande";
-  archiveButton.className = "main-button";
+    if (order.status === "Livrée") {
+      const archiveButton = document.createElement("button");
+      archiveButton.textContent = "📁 Archiver cette commande";
+      archiveButton.className = "main-button";
 
-  archiveButton.addEventListener("click", async () => {
-    await archiveAdminOrder(order.id);
-  });
+      archiveButton.addEventListener("click", async () => {
+        await archiveAdminOrder(order.id);
+      });
 
-  card.appendChild(archiveButton);
-}
+      card.appendChild(archiveButton);
+    }
     container.appendChild(card);
   });
 }
@@ -1096,6 +1096,25 @@ async function updateAdminOrderStatus(orderId, newStatus) {
   alert("Statut de la commande mis à jour !");
 
   await loadAdminOrders();
+}
+// OUVRIR ET FERMER LES ARCHIVES
+async function toggleAdminArchive() {
+  const container = document.getElementById("adminArchivedOrders");
+  const button = document.getElementById("archiveToggleButton");
+
+  if (!container || !button) {
+    alert("Erreur : élément des archives introuvable.");
+    return;
+  }
+
+  if (container.hidden) {
+    container.hidden = false;
+    button.textContent = "📁 Cacher les archives";
+    await loadAdminArchivedOrders();
+  } else {
+    container.hidden = true;
+    button.textContent = "📁 Voir les archives";
+  }
 }
 async function loadAdminArchivedOrders() {
   const container = document.getElementById("adminArchivedOrders");
