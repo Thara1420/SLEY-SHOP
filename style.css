@@ -3095,11 +3095,11 @@ footer > p:last-child {
     margin-bottom: 16px;
   }
 
-  .cart-item {
-    flex-wrap: wrap;
-    padding: 14px 12px;
-    gap: 12px;
-  }
+ .cart-item {
+    flex-wrap: nowrap;
+    padding: 18px 14px;
+    gap: 14px;
+}
 
   .cart-item > div:first-child {
     flex: 1;
@@ -3112,18 +3112,18 @@ footer > p:last-child {
   }
 
   .cart-quantity button {
-    width: 34px;
-    height: 34px;
-  }
+    width: 30px;
+    height: 30px;
+}
 
   .cart-item > button {
     padding: 9px 12px;
   }
 
   .cart-total {
-    padding: 16px;
-    font-size: 17px;
-  }
+    padding: 18px;
+    font-size: 18px;
+}
 }
 /* VALIDATION DE COMMANDE - MOBILE */
 @media (max-width: 600px) {
