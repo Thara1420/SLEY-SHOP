@@ -452,14 +452,17 @@ footer .logo {
   right: -430px;
   width: min(410px, 92vw);
   height: 100vh;
+  height: 100dvh;
   background: white;
   z-index: 21;
-  padding: 25px;
+  padding: 20px;
+  box-sizing: border-box;
   overflow-y: auto;
+  overscroll-behavior: contain;
   transition: right .3s;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
 }
 
 .cart-panel.active {
@@ -3801,4 +3804,38 @@ footer {
 
 .payment-card:hover {
   border-color: #2563eb;
+}
+/* OPTIMISATION DU PANIER SUR TELEPHONE */
+@media (max-width: 600px) {
+  .cart-panel {
+    width: 100%;
+    max-width: 100%;
+    right: -100%;
+    padding: 14px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+
+  .payment-methods {
+    gap: 6px;
+  }
+
+  .payment-card {
+    min-height: 48px;
+    padding: 6px 9px;
+  }
+
+  .payment-logo {
+    height: 27px;
+  }
+
+  .payment-name {
+    font-size: 13px;
+  }
+
+  .cart-panel .full-button {
+    width: 100%;
+    min-height: 48px;
+    flex-shrink: 0;
+  }
 }
