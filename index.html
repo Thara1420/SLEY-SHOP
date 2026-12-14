@@ -499,48 +499,13 @@
 
   <input id="customerName" placeholder="Votre nom">
   <input id="customerPhone" placeholder="Votre numéro de téléphone">
- <div class="payment-section">
-  <p class="payment-title">Choisissez votre moyen de paiement</p>
-
-  <div class="payment-methods">
-
-    <label class="payment-card orange">
-      <input type="radio" name="paymentChoice" value="Orange Money" checked>
-      <span class="payment-logo orange-logo">ORANGE</span>
-      <span class="payment-name">Orange Money</span>
-    </label>
-
-    <label class="payment-card mpesa">
-      <input type="radio" name="paymentChoice" value="M-Pesa">
-      <span class="payment-logo mpesa-logo">M-PESA</span>
-      <span class="payment-name">M-Pesa</span>
-    </label>
-
-    <label class="payment-card airtel">
-      <input type="radio" name="paymentChoice" value="Airtel Money">
-      <span class="payment-logo airtel-logo">airtel</span>
-      <span class="payment-name">Airtel Money</span>
-    </label>
-
-    <label class="payment-card paypal">
-      <input type="radio" name="paymentChoice" value="PayPal">
-      <span class="payment-logo paypal-logo">PayPal</span>
-      <span class="payment-name">PayPal</span>
-    </label>
-
-    <label class="payment-card visa">
-      <input type="radio" name="paymentChoice" value="Visa">
-      <span class="payment-logo visa-logo">VISA</span>
-      <span class="payment-name">Visa</span>
-    </label>
-
-  </div>
-
-  <input type="hidden" id="paymentMethod" value="Orange Money">
-</div>
-
-  <input type="hidden" id="paymentMethod" value="Orange Money">
-</div>
+ <select id="paymentMethod">
+  <option value="Orange Money">Orange Money</option>
+  <option value="M-Pesa">M-Pesa</option>
+  <option value="Airtel Money">Airtel Money</option>
+  <option value="PayPal">PayPal</option>
+  <option value="Visa">Visa</option>
+</select>
   <button class="main-button full-button" onclick="checkout()">Valider ma commande</button>
 </aside>
 

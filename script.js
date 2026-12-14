@@ -1387,9 +1387,3 @@ async function loadAdminArchivedOrders() {
     container.appendChild(card);
   });
 }
-// GESTION DU CHOIX DU MOYEN DE PAIEMENT
-document.addEventListener("change", function(event) {
-  if (event.target.matches('input[name="paymentChoice"]')) {
-    document.getElementById("paymentMethod").value = event.target.value;
-  }
-});
