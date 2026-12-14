@@ -3839,3 +3839,61 @@ footer {
     flex-shrink: 0;
   }
 }
+/* PAIEMENTS PLUS COMPACTS SUR TELEPHONE */
+@media (max-width: 600px) {
+  .payment-section {
+    margin: 10px 0;
+  }
+
+  .payment-title {
+    font-size: 13px;
+    margin-bottom: 7px;
+  }
+
+  .payment-methods {
+    gap: 5px;
+  }
+
+  .payment-card {
+    min-height: 44px;
+    padding: 5px 8px;
+    grid-template-columns: 18px 60px 1fr;
+    gap: 7px;
+    border-radius: 8px;
+  }
+
+  .payment-card input {
+    width: 15px;
+    height: 15px;
+  }
+
+  .payment-logo {
+    width: 60px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .orange-logo {
+    font-size: 10px;
+  }
+
+  .mpesa-logo {
+    font-size: 13px;
+  }
+
+  .airtel-logo {
+    font-size: 16px;
+  }
+
+  .paypal-logo {
+    font-size: 14px;
+  }
+
+  .visa-logo {
+    font-size: 17px;
+  }
+
+  .payment-name {
+    font-size: 12px;
+  }
+}
