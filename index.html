@@ -6,6 +6,8 @@
   <meta name="description" content="SLEY SHOP - Boutique d'accessoires, informatique et gaming à Kinshasa.">
   <title>SLEY SHOP | Boutique officielle</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
 </head>
 <body>
 
@@ -216,45 +218,53 @@
   </div>
 </section>
   
-<section class="hero" id="accueil">
+<section class="hero hero-modern" id="accueil">
+
   <div class="hero-content">
-    <p class="tag">🔥 BIENVENUE CHEZ SLEY SHOP</p>
+
+    <p class="tag">🔥 BIENVENUE CHEZ SLEY-SHOP</p>
 
     <h1>
-      La technologie<br>
-      à votre portée.
+      L'INATTENDU<br>
+      SE TROUVE<br>
+      <span>CHEZ NOUS.</span>
     </h1>
 
     <p>
-      Découvrez les meilleurs accessoires téléphoniques,
-      équipements informatiques et consoles de jeux.
-      La qualité au meilleur prix !
+      Découvrez une sélection d'articles tendance,
+      pratiques et originaux. Des trouvailles qui
+      font la différence, au meilleur prix.
     </p>
 
     <div class="hero-buttons">
       <a href="#boutique" class="main-button">
-        Découvrir la boutique
+        Découvrir nos articles
       </a>
+
       <a href="https://wa.me/243995622752"
          class="main-button"
          target="_blank">
-        Commander sur WhatsApp
+        Nous contacter
       </a>
     </div>
 
     <p class="hero-promo">
-      🔵 Technologie • 🔴 Qualité • 🛒 Satisfaction
+      🔵 Du choix • 🔴 Des nouveautés • 🛍️ Du style
     </p>
+
   </div>
 
   <div class="hero-art">
     <div class="hero-circle">
-      SLEY<br>SHOP
+      <span>SLEY</span>
+      <strong>SHOP</strong>
+      <small>VOTRE BOUTIQUE</small>
     </div>
-    <span class="hero-icon">🎮</span>
-    <span class="hero-icon second">🎧</span>
-    <span class="hero-icon third">📱</span>
+    <span class="hero-icon">🛍️</span>
+    <span class="hero-icon second">👟</span>
+    <span class="hero-icon third">🎒</span>
   </div>
+
 </section>
 
 <section class="advantages">
@@ -269,7 +279,38 @@
     <h2>Nos produits</h2>
     <p>Les meilleurs équipements au meilleur prix.</p>
   </div>
+<div class="category-showcase">
 
+  <button class="category-card" onclick="selectCategory('Accessoires', this)">
+    <span>👕</span>
+    <strong>Vêtements</strong>
+    <small>Découvrir</small>
+  </button>
+
+  <button class="category-card" onclick="selectCategory('Accessoires', this)">
+    <span>🎒</span>
+    <strong>Sacs et bagages</strong>
+    <small>Découvrir</small>
+  </button>
+
+  <button class="category-card" onclick="selectCategory('Accessoires', this)">
+    <span>🧢</span>
+    <strong>Mode et accessoires</strong>
+    <small>Découvrir</small>
+  </button>
+
+  <button class="category-card" onclick="selectCategory('Informatique', this)">
+  <span>💻</span>
+  <strong>Informatique</strong>
+  <small>Découvrir</small>
+</button>
+
+<button class="category-card" onclick="selectCategory('Gaming', this)">
+  <span>🎮</span>
+  <strong>Gaming</strong>
+  <small>Découvrir</small>
+</button>
+</div>
   <div class="filters">
   <div class="search-wrapper">
     <input
@@ -281,24 +322,18 @@
 
     <div id="searchSuggestions" class="search-suggestions" hidden></div>
   </div>
-    <select id="categoryFilter" onchange="renderProducts()">
-      <option value="Tous">Toutes les catégories</option>
-      <option value="Téléphones">Téléphones</option>
-      <option value="Accessoires">Accessoires</option>
-      <option value="Informatique">Informatique</option>
-      <option value="Gaming">Gaming</option>
-    </select>
+    <select id="categoryFilter" onchange="renderProducts(); syncCategorySelection()">
+  <option value="Tous">Toutes les catégories</option>
+  <option value="Téléphones">Pochettes et coques</option>
+  <option value="Accessoires">Accessoires</option>
+  <option value="Informatique">Informatique</option>
+  <option value="Gaming">Gaming</option>
+</select>
   </div>
 
   <div class="products-grid" id="productsGrid"></div>
 </main>
 
-<section class="contact-section" id="contact">
-  <p class="tag">BESOIN D'AIDE ?</p>
-  <h2>Contactez SLEY SHOP</h2>
-  <p>Une question ou une commande ? Écrivez-nous directement.</p>
-  <a class="main-button" href="https://wa.me/243995622752" target="_blank">Commander sur WhatsApp</a>
-</section>
 
 <footer>
     <section id="admin" class="admin-section">
@@ -421,9 +456,33 @@
 
   </div>
 </section>
+ <div class="footer-content">
   <a href="#" class="logo">SLEY<span>SHOP</span></a>
-  <p>© 2026 SLEY SHOP. Tous droits réservés.</p>
-  <p>Kinshasa, République démocratique du Congo</p>
+
+  <p>Votre boutique, vos envies, votre style.</p>
+<p class="social-title">SUIVEZ-NOUS</p>
+  <div class="social-links">
+    <a href="https://wa.me/243995622752" target="_blank" aria-label="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="#" aria-label="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="#" aria-label="TikTok">
+      <i class="fab fa-tiktok"></i>
+    </a>
+
+    <a href="#" aria-label="Facebook">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+  </div>
+
+  <p>© 2026 SLEY-SHOP. Tous droits réservés.</p>
+
+  <p>📍 Kinshasa, République démocratique du Congo</p>
+</div>
 </footer>
 
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
@@ -440,13 +499,48 @@
 
   <input id="customerName" placeholder="Votre nom">
   <input id="customerPhone" placeholder="Votre numéro de téléphone">
-  <select id="paymentMethod">
-    <option value="Orange Money">Orange Money</option>
-    <option value="M-Pesa">M-Pesa</option>
-    <option value="Airtel Money">Airtel Money</option>
-    <option value="PayPal">PayPal</option>
-    <option value="Visa">Visa</option>
-  </select>
+ <div class="payment-section">
+  <p class="payment-title">Choisissez votre moyen de paiement</p>
+
+  <div class="payment-methods">
+
+    <label class="payment-card orange">
+      <input type="radio" name="paymentChoice" value="Orange Money" checked>
+      <span class="payment-logo orange-logo">ORANGE</span>
+      <span class="payment-name">Orange Money</span>
+    </label>
+
+    <label class="payment-card mpesa">
+      <input type="radio" name="paymentChoice" value="M-Pesa">
+      <span class="payment-logo mpesa-logo">M-PESA</span>
+      <span class="payment-name">M-Pesa</span>
+    </label>
+
+    <label class="payment-card airtel">
+      <input type="radio" name="paymentChoice" value="Airtel Money">
+      <span class="payment-logo airtel-logo">airtel</span>
+      <span class="payment-name">Airtel Money</span>
+    </label>
+
+    <label class="payment-card paypal">
+      <input type="radio" name="paymentChoice" value="PayPal">
+      <span class="payment-logo paypal-logo">PayPal</span>
+      <span class="payment-name">PayPal</span>
+    </label>
+
+    <label class="payment-card visa">
+      <input type="radio" name="paymentChoice" value="Visa">
+      <span class="payment-logo visa-logo">VISA</span>
+      <span class="payment-name">Visa</span>
+    </label>
+
+  </div>
+
+  <input type="hidden" id="paymentMethod" value="Orange Money">
+</div>
+
+  <input type="hidden" id="paymentMethod" value="Orange Money">
+</div>
   <button class="main-button full-button" onclick="checkout()">Valider ma commande</button>
 </aside>
 

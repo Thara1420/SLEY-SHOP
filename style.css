@@ -3313,3 +3313,492 @@ footer > p:last-child {
   font-size: 15px;
   display: block;
 }
+/* PIED DE PAGE SLEY-SHOP */
+
+footer {
+  background: #101c32;
+  color: #ffffff;
+  padding: 35px 20px;
+  margin-top: 50px;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-content .logo {
+  color: #ffffff;
+  font-size: 28px;
+}
+
+.footer-content p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+/* RESEAUX SOCIAUX SLEY-SHOP */
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 15px 0;
+}
+
+.social-links a {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #243b60;
+  color: #ffffff;
+  font-size: 21px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.social-links a:hover {
+  background: #e63946;
+  transform: translateY(-5px);
+}
+/* COULEURS DES RESEAUX SOCIAUX */
+
+.social-links a:nth-child(1) {
+  background: #25D366;
+}
+
+.social-links a:nth-child(2) {
+  background: #E1306C;
+}
+
+.social-links a:nth-child(3) {
+  background: #000000;
+}
+
+.social-links a:nth-child(4) {
+  background: #1877F2;
+}
+/* TITRE DES RESEAUX SOCIAUX */
+
+.social-title {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 18px 0 5px;
+  text-align: center;
+}
+.social-links a:active {
+  transform: scale(0.90);
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .social-links {
+    gap: 20px;
+  }
+
+  .social-links a {
+    width: 43px;
+    height: 43px;
+    font-size: 20px;
+  }
+}
+/* =================================
+   NOUVELLE BANNIERE SLEY-SHOP
+================================= */
+
+.hero-modern {
+  min-height: 560px;
+  padding: 75px 9%;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(239, 51, 64, 0.35), transparent 32%),
+    linear-gradient(120deg, #06152f 0%, #0756c9 68%, #10264a 100%);
+  gap: 55px;
+}
+
+.hero-modern .hero-content {
+  max-width: 620px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-modern .tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.hero-modern h1 {
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 0.98;
+  font-weight: 950;
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+
+.hero-modern h1 span {
+  color: #ff4655;
+}
+
+.hero-modern .hero-content > p:not(.tag):not(.hero-promo) {
+  color: #e5edff;
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 540px;
+}
+
+.hero-modern .hero-buttons {
+  margin-top: 30px;
+  gap: 14px;
+}
+
+.hero-modern .hero-buttons a:first-child {
+  background: #ef3340;
+  border: 2px solid #ef3340;
+}
+
+.hero-modern .hero-buttons a:last-child {
+  background: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.hero-modern .hero-buttons a {
+  border-radius: 9px;
+  padding: 14px 20px;
+  transition: 0.3s ease;
+}
+
+.hero-modern .hero-buttons a:hover {
+  transform: translateY(-4px);
+}
+
+.hero-modern .hero-promo {
+  margin-top: 25px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.hero-modern .hero-art {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, #ffffff, #dbeafe 70%, #93c5fd);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+  animation: heroFloat 4s ease-in-out infinite;
+}
+
+.hero-modern .hero-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-size: 52px;
+  font-weight: 950;
+}
+
+.hero-modern .hero-circle span {
+  color: #0754bd;
+}
+
+.hero-modern .hero-circle strong {
+  color: #ef3340;
+}
+
+.hero-modern .hero-circle small {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #334155;
+}
+
+.hero-modern .hero-icon {
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+  animation: heroIconFloat 3s ease-in-out infinite;
+}
+
+.hero-modern .hero-icon.second {
+  animation-delay: 0.5s;
+}
+
+.hero-modern .hero-icon.third {
+  animation-delay: 1s;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes heroIconFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(8deg); }
+}
+
+@media (max-width: 768px) {
+  .hero-modern {
+    min-height: auto;
+    padding: 55px 6% 45px;
+    flex-direction: column;
+    text-align: center;
+    gap: 35px;
+  }
+
+  .hero-modern .hero-content {
+    width: 100%;
+  }
+
+  .hero-modern h1 {
+    font-size: clamp(39px, 11vw, 55px);
+    letter-spacing: -1px;
+  }
+
+  .hero-modern .hero-content > p:not(.tag):not(.hero-promo) {
+    font-size: 15px;
+  }
+
+  .hero-modern .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-modern .hero-art {
+    width: 245px;
+    height: 245px;
+  }
+
+  .hero-modern .hero-circle {
+    font-size: 40px;
+  }
+
+  .hero-modern .hero-icon {
+    font-size: 38px;
+  }
+}
+/* CATEGORIES SLEY-SHOP */
+.category-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  padding: 25px 5%;
+}
+
+.category-card {
+  min-height: 145px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+}
+
+.category-card span {
+  font-size: 35px;
+}
+
+.category-card strong {
+  color: #0756c9;
+  font-size: 16px;
+}
+
+.category-card small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: #ef3340;
+  box-shadow: 0 12px 25px rgba(7,86,201,0.13);
+}
+
+@media (max-width: 600px) {
+  .category-showcase {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 20px 4%;
+  }
+
+  .category-card {
+    min-height: 125px;
+  }
+}
+/* MESSAGE CATEGORIE VIDE */
+.empty-category {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 45px 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+.empty-category span {
+  font-size: 48px;
+}
+
+.empty-category h3 {
+  color: #0756c9;
+  font-size: 21px;
+  margin: 15px 0 10px;
+}
+
+.empty-category p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .empty-category {
+    padding: 35px 15px;
+  }
+
+  .empty-category h3 {
+    font-size: 18px;
+  }
+}
+/* CATEGORIE SELECTIONNEE */
+.category-card.active {
+  background: #0756c9;
+  border: 2px solid #ef3340;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(7, 86, 201, 0.25);
+}
+
+.category-card.active strong,
+.category-card.active small {
+  color: #ffffff;
+}
+
+.category-card.active span {
+  transform: scale(1.2);
+}
+
+.category-card span {
+  transition: transform 0.3s ease;
+}
+
+.category-card:active {
+  transform: scale(0.96);
+}
+/* PAIEMENTS SLEY-SHOP - VERSION CORRIGEE */
+.payment-section {
+  width: 100%;
+  margin: 20px 0;
+  box-sizing: border-box;
+}
+
+.payment-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.payment-card {
+  width: 100%;
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 22px 75px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  box-sizing: border-box;
+  border: 1px solid #dedede;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.payment-card input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #2563eb;
+}
+
+.payment-logo {
+  width: 75px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  box-sizing: border-box;
+}
+
+.payment-name {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  color: #222222;
+}
+
+.orange-logo {
+  background: #ff7900;
+  color: white;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.mpesa-logo {
+  color: #168b45;
+  font-size: 16px;
+}
+
+.airtel-logo {
+  color: #e31e35;
+  font-size: 20px;
+  font-style: italic;
+}
+
+.paypal-logo {
+  color: #003087;
+  font-size: 17px;
+}
+
+.visa-logo {
+  color: #1434a4;
+  font-size: 22px;
+  font-style: italic;
+}
+
+.payment-card:has(input:checked) {
+  border: 2px solid #2563eb;
+  background: #eff6ff;
+}
+
+.payment-card:hover {
+  border-color: #2563eb;
+}

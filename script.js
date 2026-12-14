@@ -80,9 +80,15 @@ function renderProducts() {
   );
 
   if (filtered.length === 0) {
-    grid.innerHTML = "<p>Aucun produit disponible pour le moment.</p>";
-    return;
-  }
+  grid.innerHTML = `
+    <div class="empty-category">
+      <span>🛍️</span>
+      <h3>De nouveaux articles arrivent bientôt !</h3>
+      <p>Cette catégorie sera bientôt enrichie avec de belles nouveautés.</p>
+    </div>
+  `;
+  return;
+}
 
   grid.innerHTML = filtered.map(product => {
     const images = Array.isArray(product.images_urls) && product.images_urls.length
@@ -140,6 +146,42 @@ function renderProducts() {
       slides[(active + 1) % slides.length].classList.add("active");
     });
   }, 3000);
+}
+
+// SELECTION DES CATEGORIES
+function selectCategory(category, selectedCard) {
+  const filter = document.getElementById("categoryFilter");
+  if (!filter) return;
+
+  filter.value = category;
+
+  document.querySelectorAll(".category-card").forEach(card => {
+    card.classList.remove("active");
+  });
+
+  selectedCard.classList.add("active");
+
+  renderProducts();
+
+  document.getElementById("productsGrid")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+// SYNCHRONISER LES CARTES ET LE FILTRE
+function syncCategorySelection() {
+  const filter = document.getElementById("categoryFilter");
+  if (!filter) return;
+
+  const category = filter.value;
+
+  document.querySelectorAll(".category-card").forEach(card => {
+    card.classList.remove("active");
+
+    if (card.getAttribute("onclick")?.includes(`'${category}'`)) {
+      card.classList.add("active");
+    }
+  });
 }
 // ===== SUGGESTIONS DE RECHERCHE =====
 
@@ -1345,3 +1387,9 @@ async function loadAdminArchivedOrders() {
     container.appendChild(card);
   });
 }
+// GESTION DU CHOIX DU MOYEN DE PAIEMENT
+document.addEventListener("change", function(event) {
+  if (event.target.matches('input[name="paymentChoice"]')) {
+    document.getElementById("paymentMethod").value = event.target.value;
+  }
+});
