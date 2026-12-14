@@ -141,8 +141,68 @@ function renderProducts() {
     });
   }, 3000);
 }
+// ===== SUGGESTIONS DE RECHERCHE =====
 
+function showSearchSuggestions() {
+  const input = document.getElementById("searchInput");
+  const suggestions = document.getElementById("searchSuggestions");
+
+  if (!input || !suggestions) return;
+
+  const search = input.value.trim().toLowerCase();
+
+  if (!search) {
+    suggestions.hidden = true;
+    suggestions.innerHTML = "";
+    return;
+  }
+
+  const matches = products.filter(product =>
+    product.name.toLowerCase().includes(search) ||
+    (product.category || "").toLowerCase().includes(search) ||
+    (product.description || "").toLowerCase().includes(search)
+  ).slice(0, 5);
+
+  if (matches.length === 0) {
+    suggestions.hidden = true;
+    suggestions.innerHTML = "";
+    return;
+  }
+
+  suggestions.innerHTML = matches.map((product, index) => `
+    <button
+      type="button"
+      class="search-suggestion"
+      onclick="selectSearchSuggestion(${index})">
+      🔍 ${escapeHTML(product.name)}
+      <span>${escapeHTML(product.category || "")}</span>
+    </button>
+  `).join("");
+
+  suggestions.hidden = false;
+}
+
+function selectSearchSuggestion(index) {
+  const input = document.getElementById("searchInput");
+  const suggestions = document.getElementById("searchSuggestions");
+
+  const search = input.value.trim().toLowerCase();
+
+  const matches = products.filter(product =>
+    product.name.toLowerCase().includes(search) ||
+    (product.category || "").toLowerCase().includes(search) ||
+    (product.description || "").toLowerCase().includes(search)
+  ).slice(0, 5);
+
+  if (!matches[index]) return;
+
+  input.value = matches[index].name;
+  suggestions.hidden = true;
+
+  renderProducts();
+}
 // ===== PANIER =====
+
 
 function addToCart(id) {
   const product = products.find(item => item.id === id);
@@ -582,7 +642,12 @@ function showProductDetails(productId) {
   if (!product) return;
 
   const message = `Bonjour SLEY SHOP ! Je souhaite commander : ${product.name}. Prix : ${product.price} $.`;
+const images = Array.isArray(product.images_urls) && product.images_urls.length
+  ? product.images_urls.slice(0, 4)
+  : product.image ? [product.image] : [];
 
+window.detailImages = images;
+window.currentDetailImageIndex = 0;
   const oldModal = document.getElementById("productDetailsModal");
   if (oldModal) oldModal.remove();
 
@@ -602,28 +667,46 @@ function showProductDetails(productId) {
       overflow:auto;
     ">
       <div style="
-        background:white;
-        color:#222;
-        max-width:450px;
-        width:100%;
-        padding:20px;
-        border-radius:15px;
-        text-align:center;
+       background:white;
+color:#222;
+position:relative;
+max-width:500px;
+width:100%;
+max-height:90vh;
+overflow-y:auto;
+box-sizing:border-box;
+padding:55px 20px 20px;
+border-radius:18px;
+text-align:center;
       ">
-        <button onclick="closeProductDetails()"
-          style="float:right; padding:8px 14px; cursor:pointer;">
-          ✖ Fermer
-        </button>
-
+        <button class="detail-close" onclick="closeProductDetails()" aria-label="Fermer">
+  ✕
+</button>
         <h2>${escapeHTML(product.name)}</h2>
 
-        ${product.image
-      ? `<img src="${escapeHTML(product.image)}"
-              style="width:100%;max-height:280px;object-fit:contain;"
-              alt="${escapeHTML(product.name)}">`
-      : `<div style="font-size:70px;">${product.emoji || "🛍️"}</div>`
-    }
+       <div class="detail-gallery">
+  ${images.length
+    ? `
+      <img
+        id="detailMainImage"
+        src="${escapeHTML(images[0])}"
+        alt="${escapeHTML(product.name)}">
 
+      ${images.length > 1 ? `
+        <button class="detail-arrow detail-prev"
+          onclick="changeDetailImage(-1)">❮</button>
+
+        <button class="detail-arrow detail-next"
+          onclick="changeDetailImage(1)">❯</button>
+
+        <div class="detail-counter" id="detailImageCounter">
+          1 / ${images.length}
+        </div>
+      ` : ""}
+    `
+    : `<div class="detail-emoji">${product.emoji || "🛍️"}</div>`
+  }
+</div>
         <p><strong>Catégorie :</strong>
           ${escapeHTML(product.category)}</p>
 
@@ -632,7 +715,11 @@ function showProductDetails(productId) {
 
         <h3>${product.price.toLocaleString("en-US")} $</h3>
         <p>${formatFC(product.price)}</p>
-
+<button
+  class="add-button detail-add-button"
+  onclick="addToCart(${product.id}); closeProductDetails();">
+  🛒 Ajouter au panier
+</button>
         <a href="https://wa.me/243995622752?text=${encodeURIComponent(message)}"
           target="_blank"
           style="
@@ -651,8 +738,28 @@ function showProductDetails(productId) {
   `;
 
   document.body.appendChild(modal);
+  console.log("Bouton panier présent :", modal.querySelector(".detail-add-button"));
 }
+// CHANGER LES PHOTOS DU PRODUIT
+function changeDetailImage(direction) {
+  if (!window.detailImages || window.detailImages.length < 2) return;
 
+  window.currentDetailImageIndex =
+    (window.currentDetailImageIndex + direction + window.detailImages.length)
+    % window.detailImages.length;
+
+  const image = document.getElementById("detailMainImage");
+  const counter = document.getElementById("detailImageCounter");
+
+  if (image) {
+    image.src = window.detailImages[window.currentDetailImageIndex];
+  }
+
+  if (counter) {
+    counter.textContent =
+      `${window.currentDetailImageIndex + 1} / ${window.detailImages.length}`;
+  }
+}
 function closeProductDetails() {
   document.getElementById("productDetailsModal")?.remove();
 }

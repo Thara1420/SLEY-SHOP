@@ -271,7 +271,16 @@
   </div>
 
   <div class="filters">
-    <input type="search" id="searchInput" placeholder="Rechercher un produit..." oninput="renderProducts()">
+  <div class="search-wrapper">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Rechercher un produit..."
+      oninput="renderProducts(); showSearchSuggestions()"
+      autocomplete="off">
+
+    <div id="searchSuggestions" class="search-suggestions" hidden></div>
+  </div>
     <select id="categoryFilter" onchange="renderProducts()">
       <option value="Tous">Toutes les catégories</option>
       <option value="Téléphones">Téléphones</option>
