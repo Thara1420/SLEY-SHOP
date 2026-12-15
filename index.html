@@ -282,38 +282,38 @@
 <div class="category-showcase">
   <div class="category-slider">
 
-  <button class="category-card" onclick="selectCategory('Accessoires', this)">
-    <span>👕</span>
-    <strong>Vêtements</strong>
-    <small>Découvrir</small>
-  </button>
+    <button class="category-card" onclick="selectCategory('Vêtements', this)">
+      <span>👕</span>
+      <strong>Vêtements</strong>
+      <small>Découvrir</small>
+    </button>
 
-  <button class="category-card" onclick="selectCategory('Accessoires', this)">
-    <span>🎒</span>
-    <strong>Sacs et bagages</strong>
-    <small>Découvrir</small>
-  </button>
+    <button class="category-card" onclick="selectCategory('Sacs et bagages', this)">
+      <span>🎒</span>
+      <strong>Sacs et bagages</strong>
+      <small>Découvrir</small>
+    </button>
 
-  <button class="category-card" onclick="selectCategory('Accessoires', this)">
-    <span>🧢</span>
-    <strong>Mode et accessoires</strong>
-    <small>Découvrir</small>
-  </button>
+    <button class="category-card" onclick="selectCategory('Mode et accessoires', this)">
+      <span>🧢</span>
+      <strong>Mode et accessoires</strong>
+      <small>Découvrir</small>
+    </button>
 
-  <button class="category-card" onclick="selectCategory('Informatique', this)">
-  <span>💻</span>
-  <strong>Informatique</strong>
-  <small>Découvrir</small>
-</button>
+    <button class="category-card" onclick="selectCategory('Informatique', this)">
+      <span>💻</span>
+      <strong>Informatique</strong>
+      <small>Découvrir</small>
+    </button>
 
-<button class="category-card" onclick="selectCategory('Gaming', this)">
-  <span>🎮</span>
-  <strong>Gaming</strong>
-  <small>Découvrir</small>
-</button>
+    <button class="category-card" onclick="selectCategory('Gaming', this)">
+      <span>🎮</span>
+      <strong>Gaming</strong>
+      <small>Découvrir</small>
+    </button>
+
+  </div>
 </div>
-</div>
-
 <div class="filters">
   <div class="search-wrapper">
     <input
@@ -325,12 +325,14 @@
 
     <div id="searchSuggestions" class="search-suggestions" hidden></div>
   </div>
-    <select id="categoryFilter" onchange="renderProducts(); syncCategorySelection()">
+   <select id="categoryFilter" onchange="renderProducts(); syncCategorySelection()">
   <option value="Tous">Toutes les catégories</option>
-  <option value="Téléphones">Pochettes et coques</option>
-  <option value="Accessoires">Accessoires</option>
+  <option value="Vêtements">Vêtements</option>
+  <option value="Sacs et bagages">Sacs et bagages</option>
+  <option value="Mode et accessoires">Mode et accessoires</option>
   <option value="Informatique">Informatique</option>
   <option value="Gaming">Gaming</option>
+  <option value="Accessoires">Autres accessoires</option>
 </select>
   </div>
 
@@ -375,11 +377,13 @@
     <input id="adminName" placeholder="Nom du produit">
 
     <select id="adminCategory">
-      <option value="Téléphones">Téléphones</option>
-      <option value="Accessoires">Accessoires</option>
-      <option value="Informatique">Informatique</option>
-      <option value="Gaming">Gaming</option>
-    </select>
+  <option value="Vêtements">Vêtements</option>
+  <option value="Sacs et bagages">Sacs et bagages</option>
+  <option value="Mode et accessoires">Mode et accessoires</option>
+  <option value="Informatique">Informatique</option>
+  <option value="Gaming">Gaming</option>
+  <option value="Accessoires">Autres accessoires</option>
+</select>
 
     <input id="adminPrice" type="number" placeholder="Prix en dollars">
     <input type="url" id="adminImage" placeholder="Colle le lien de la photo du produit">
@@ -469,10 +473,9 @@
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <ahref="https://www.instagram.com/sleyshop243_kin.28360428/">
-    <i class="fab fa-instagram"></i>
-  </a>
-
+ <a href="https://www.instagram.com/sleyshop243_kin.28360428/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+  <i class="fab fa-instagram"></i>
+</a>
   <a href="https://www.tiktok.com/@sleyshop7" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
     <i class="fab fa-tiktok"></i>
   </a>
