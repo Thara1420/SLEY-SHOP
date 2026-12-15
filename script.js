@@ -8,7 +8,7 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-const WHATSAPP = "243995622752";
+const WHATSAPP = "243824067540";
 const TAUX = 2300;
 
 let products = [];
@@ -762,7 +762,7 @@ text-align:center;
   onclick="addToCart(${product.id}); closeProductDetails();">
   🛒 Ajouter au panier
 </button>
-        <a href="https://wa.me/243995622752?text=${encodeURIComponent(message)}"
+        <a href="https://wa.me/243824067540?text=${encodeURIComponent(message)}
           target="_blank"
           style="
             display:block;
