@@ -156,10 +156,8 @@ function selectCategory(category, selectedCard) {
   filter.value = category;
 
   document.querySelectorAll(".category-card").forEach(card => {
-    card.classList.remove("active");
+    card.classList.toggle("active", card === selectedCard);
   });
-
-  selectedCard.classList.add("active");
 
   renderProducts();
 
