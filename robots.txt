@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thara1420.github.io/SLEY-SHOP/sitemap.xml
